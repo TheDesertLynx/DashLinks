@@ -1,130 +1,606 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Joël Valenzuela · Links</title>
-<meta name="description" content="Business development/marketing for Dash. Crypto and liberty lover. Living on crypto since 2015. Free State Project mover, content creator." />
-<meta property="og:title" content="Joël Valenzuela · Links" />
-<meta property="og:description" content="Business development/marketing for Dash. Crypto and liberty lover. Living on crypto since 2015. Free State Project mover, content creator." />
-<meta property="og:image" content="https://harlequin-bright-orca-655.mypinata.cloud/ipfs/bafybeibooz2dx2dh5dvsuvo46nk5csdzwmlckb25rraq6lnm7l4xryoivu" />
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 100 100&#39;&gt;&lt;circle cx=&#39;50&#39; cy=&#39;50&#39; r=&#39;42&#39; fill=&#39;%23f7931a&#39;/&gt;&lt;text x=&#39;50&#39; y=&#39;68&#39; font-size=&#39;52&#39; text-anchor=&#39;middle&#39; font-family=&#39;sans-serif&#39; font-weight=&#39;bold&#39; fill=&#39;%230a0c12&#39;&gt;JV&lt;/text&gt;&lt;/svg&gt;" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A guided wizard for building a profile-and-links site for Dash Platform, in the style of thedesertlynx.dash.site.">
+<title>Dash Site Wizard — build a links site like thedesertlynx.dash.site</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237cc4ff'/%3E%3Cpath d='M19 30h14v4H19a2 2 0 0 1 0-4zm22-8H29v4h12a2 2 0 0 0 0-4zm-8 10H21v4h12a2 2 0 0 0 0-4zm8-2h6a2 2 0 0 1 0 4h-6zm-16 8h12a2 2 0 0 1 0 4H25a2 2 0 0 1 0-4z' fill='%2304121f'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:dark;--bg:#0a0c12;--glow:#1b2438;--ink:#e8eaf0;--muted:#7e88a3;--bio:#9aa3b5;--card:#131722;--hover:#1a2032;--line:#232a3d;--line-hover:#3d4a6b;--avatar-line:#2a3350;--avatar-shadow:rgba(0,0,0,.55);--icon-bg:#1b2233;--icon:#7cc4ff;--footer:#5b6478;--footer-link:#7c86a0;--overlay:rgba(5,7,12,.78);--modal-line:#2a3350;--modal-shadow:rgba(0,0,0,.6);--addr:#c6cddd;--hint:#6d7791;--close-hover:#232c44;--qr:#ffffff;}
+:root{
+  color-scheme: light dark;
+  --bg:#f4f7fb;
+  --bg2:#e2ecfb;
+  --card:#ffffff;
+  --soft:#f0f5fb;
+  --input:#f8fafd;
+  --ink:#0f1b2d;
+  --muted:#5f6f87;
+  --line:#d6e0ee;
+  --line-strong:#b4c5dc;
+  --accent:#0b6bcb;
+  --on-accent:#ffffff;
+  --good:#0b7a45;
+  --preview-bg:#0a0c12;
+  --shadow:0 12px 32px rgba(18,36,60,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a0c12;
+    --bg2:#1b2438;
+    --card:#131722;
+    --soft:#171d2c;
+    --input:#0f1420;
+    --ink:#e8eaf0;
+    --muted:#8c97b0;
+    --line:#232a3d;
+    --line-strong:#3d4a6b;
+    --accent:#7cc4ff;
+    --on-accent:#04121f;
+    --good:#79e0a5;
+    --preview-bg:#0a0c12;
+    --shadow:0 18px 50px rgba(0,0,0,.5);
+  }
+}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
-  min-height:100vh;
-  background:var(--bg);
-  background-image:radial-gradient(900px 480px at 50% -120px, var(--glow) 0%, rgba(10,12,18,0) 65%);
+  margin:0;
   color:var(--ink);
+  background:var(--bg);
+  background-image:
+    radial-gradient(58rem 32rem at 82% -12%, var(--bg2), transparent 65%),
+    radial-gradient(36rem 24rem at -8% 40%, var(--bg2), transparent 60%);
+  background-attachment:fixed;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  display:flex;
-  justify-content:center;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
 }
-.wrap{width:100%;max-width:460px;padding:52px 20px 36px;text-align:center}
-.avatar{width:128px;height:128px;border-radius:50%;object-fit:cover;border:3px solid var(--avatar-line);box-shadow:0 10px 34px var(--avatar-shadow);background:var(--card)}
-.avatar-fallback{display:grid;place-items:center;font-size:2.6rem;font-weight:700;letter-spacing:1px;color:var(--icon)}
-h1{font-size:1.5rem;letter-spacing:.2px;margin:18px 0 6px}
-.handle{color:var(--muted);font-size:.85rem;margin:0 0 12px}
-.bio{color:var(--bio);font-size:.95rem;line-height:1.55;margin:0 auto 26px;max-width:360px}
-.donate-row{display:flex;gap:12px;margin:0 auto 26px;max-width:360px}
-button.donate{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;transition:background .15s ease,border-color .15s ease}
-button.donate:hover,button.donate:focus-visible{background:var(--hover);border-color:var(--line-hover);outline:none}
-button.donate svg{width:22px;height:22px;flex:none}
-.links{display:flex;flex-direction:column;gap:12px}
-a.link{display:flex;align-items:center;gap:14px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:1rem;transition:background .15s ease,border-color .15s ease,transform .15s ease}
-a.link:hover,a.link:focus-visible{background:var(--hover);border-color:var(--line-hover);transform:translateY(-1px);outline:none}
-a.link:active{transform:translateY(0)}
-.ico{flex:none;width:44px;height:44px;border-radius:10px;background:var(--icon-bg);color:var(--icon);display:grid;place-items:center;overflow:hidden}
-.ico svg{width:22px;height:22px;fill:currentColor;opacity:.9}
-a.link span.label{flex:1;text-align:left}
-a.link .arrow{flex:none;width:16px;height:16px;opacity:.45}
-.modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;background:var(--overlay)}
-.modal.open{display:flex}
-.modal-card{background:var(--card);border:1px solid var(--modal-line);border-radius:18px;padding:26px 24px 22px;max-width:340px;width:100%;box-shadow:0 20px 60px var(--modal-shadow)}
-.modal-card h2{margin:0 0 16px;font-size:1.05rem}
-.qr-box{background:var(--qr);border-radius:12px;padding:12px;display:inline-block;line-height:0}
-.qr-box svg{width:220px;height:220px}
-.addr{margin:16px 0 4px;font-size:.78rem;line-height:1.45;color:var(--addr);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer}
-.copy-hint{margin:0 0 16px;font-size:.72rem;color:var(--hint);min-height:1em}
-.modal-close{display:block;width:100%;padding:10px;background:var(--icon-bg);border:1px solid var(--modal-line);border-radius:10px;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-.modal-close:hover,.modal-close:focus-visible{background:var(--close-hover);outline:none}
-footer{margin-top:32px;color:var(--footer);font-size:.78rem;line-height:1.5}
-footer a{color:var(--footer-link);text-decoration:none}
-footer a:hover{text-decoration:underline}
+a{color:var(--accent);text-underline-offset:3px}
+.app{max-width:1020px;margin:0 auto;padding:clamp(16px,4vw,34px)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:4px 0 10px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none}
+.brand-mark{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#314b7b,#101725);border:2px solid var(--line-strong);box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.brand-mark svg{width:24px;height:24px;fill:var(--accent)}
+.brand b{display:block;font-size:.95rem;letter-spacing:.01em}
+.brand small{display:block;color:var(--muted);font-size:.78rem}
+.ref{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:.84rem;transition:border-color .15s, transform .15s}
+.ref:hover{border-color:var(--accent);transform:translateY(-1px)}
+.intro{margin:18px 0 18px}
+.eyebrow{margin:0 0 6px;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{margin:.15em 0 .4em;font-size:clamp(1.6rem,4.6vw,2.35rem);line-height:1.15;letter-spacing:-.02em}
+h1 .refname{color:var(--muted);font-size:.82em;font-weight:600;word-break:break-word}
+.lede{margin:0;max-width:64rem;color:var(--muted);font-size:.94rem}
+.lede code,.hint code,.callout code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.steprail{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 9px;list-style:none}
+.stepbtn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.82rem;cursor:pointer;transition:border-color .15s, background .15s, transform .15s}
+.stepbtn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.stepbtn .num{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:.74rem;font-weight:800;color:var(--muted)}
+.stepbtn.active{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.stepbtn.active .num{background:rgba(255,255,255,.22);border-color:transparent;color:inherit}
+.stepbtn.done .num{color:var(--good);border-color:var(--good)}
+.progress{height:5px;border-radius:5px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+.progress span{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--accent),var(--line-strong));transition:width .25s ease}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px);box-shadow:var(--shadow);min-width:0}
+.step[hidden]{display:none}
+.step h2{margin:0 0 4px;font-size:clamp(1.2rem,3vw,1.45rem);letter-spacing:-.015em}
+.step .sub{margin:0 0 16px;color:var(--muted);font-size:.88rem}
+.fields{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{min-width:0}
+.lbl{display:block;margin-bottom:5px;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+input,textarea,select{width:100%;font:inherit;font-size:.94rem;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:border-color .15s, box-shadow .15s}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.72}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent)}
+textarea{resize:vertical;min-height:88px}
+.hint{margin:6px 0 0;font-size:.78rem;color:var(--muted)}
+.callout{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:.84rem;color:var(--muted)}
+.callout b{color:var(--ink)}
+.link-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) 8.2rem 2.5rem;gap:8px;align-items:center;margin-bottom:9px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px}
+.link-row input,.link-row select{padding:8px 9px;background:var(--card)}
+.iconbtn{width:2.5rem;height:2.5rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-weight:800;cursor:pointer;display:grid;place-items:center;transition:border-color .15s,color .15s}
+.iconbtn:hover{border-color:var(--accent);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border-radius:12px;border:1px solid var(--line-strong);background:var(--soft);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none;transition:border-color .15s, transform .15s, background .15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.small{padding:7px 11px;font-size:.8rem}
+.btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.btn:focus-visible,.iconbtn:focus-visible,.stepbtn:focus-visible,.ref:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.step-count{font-size:.76rem;font-weight:700;color:var(--muted)}
+.preview-panel{position:sticky;top:14px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);min-width:0}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:var(--muted);font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.preview-head .reload{padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);font:inherit;font-size:.78rem;cursor:pointer}
+.preview-head .reload:hover{border-color:var(--accent);color:var(--ink)}
+iframe{display:block;width:100%;height:570px;border:1px solid var(--line);border-radius:14px;background:var(--preview-bg)}
+.preview-note{margin:8px 2px 0;font-size:.75rem;color:var(--muted)}
+.export{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.export h3{margin:0 0 4px;font-size:1.02rem}
+.size-line{margin:0 0 10px;color:var(--muted);font-size:.82rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pub-steps{margin:12px 0 0;padding-left:1.25rem;font-size:.85rem;color:var(--muted)}
+.pub-steps li{margin:4px 0}
+.pub-steps a{font-weight:700}
+.pub-target{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+.status{margin:10px 0 0;min-height:1.2em;font-size:.82rem;font-weight:600;color:var(--good)}
+.status.loading{color:var(--muted)}
+.status.error{color:#e26b6b}
+.fetch-box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.fetch-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.fetch-row .btn{white-space:nowrap}
+.sync-modes{display:grid;gap:8px;margin:8px 0 10px}
+.sync-mode{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .15s, box-shadow .15s}
+.sync-mode input[type="radio"]{width:auto;flex:none;margin:2px 0 0;padding:0;accent-color:var(--accent);box-shadow:none}
+.sync-mode b{display:block;font-size:.86rem;color:var(--ink)}
+.sync-mode small{display:block;margin-top:2px;font-size:.76rem;color:var(--muted);line-height:1.4}
+.sync-mode.selected{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}
+.direct-publish{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.direct-publish h3{margin:0 0 4px;font-size:1.02rem}
+.dp-sub{margin:0 0 12px;font-size:.84rem;color:var(--muted)}
+.dp-copy{margin:0 0 8px;font-size:.86rem;color:var(--ink)}
+.dp-scan,.dp-confirm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--soft)}
+.dp-confirm{display:block}
+.dp-scan-text p{margin:0 0 8px;font-size:.85rem}
+.applink{display:inline-flex;align-items:center;padding:9px 13px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:.86rem;text-decoration:none}
+.applink[href]:hover{filter:brightness(1.06)}
+.dp-qr{width:220px;height:220px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;place-items:center}
+.dp-qr svg{display:block;width:204px;height:204px}
+.dp-scan .status{margin-top:8px}
+.dp-confirm{padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--soft);font-size:.86rem}
+.dp-confirm p{margin:0 0 8px}
+.dp-who,.dp-balance{margin:0 0 8px;font-size:.86rem}
+.dp-names-block{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.chip{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.8rem;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-checked="true"]{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.inline{display:flex;gap:8px;align-items:center}
+.inline input{min-width:0}
+.filepick{display:inline-flex;align-items:center;padding:10px 15px;border:1px solid var(--line-strong);border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;font-size:.9rem;cursor:pointer}
+.filepick:hover{border-color:var(--accent)}
+.filepick input{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+details summary{cursor:pointer;font-weight:700;font-size:.85rem;color:var(--ink)}
+details summary:hover{color:var(--accent)}
+details summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#dpKeySignin,#dpOtherNameDetails{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+#dpKeyForm{display:grid;gap:10px;margin-top:10px}
+.dp-cost{margin:0 0 10px;font-size:.82rem;color:var(--muted)}
+progress{display:block;width:100%;height:10px;margin-top:10px;accent-color:var(--accent)}
+.manual-pub{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.manual-pub summary{font-size:.86rem}
+@media (max-width:600px){
+  .dp-scan{grid-template-columns:1fr}
+  .inline{flex-wrap:wrap}
+}
+.wizard-foot{margin:26px auto 0;padding:16px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .preview-panel{position:static;order:-1}
+  iframe{height:470px}
+}
+@media (max-width:600px){
+  .two{grid-template-columns:1fr}
+  .fetch-row{grid-template-columns:1fr}
+  .fetch-row .btn{justify-self:start}
+  .link-row{grid-template-columns:1fr 1fr}
+  .link-row input:nth-child(2){grid-column:1/3}
+  .link-row select{grid-column:1/2}
+  .link-row .iconbtn{grid-column:2/3;justify-self:end}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <img class="avatar" id="liveAvatar" src="https://harlequin-bright-orca-655.mypinata.cloud/ipfs/bafybeibooz2dx2dh5dvsuvo46nk5csdzwmlckb25rraq6lnm7l4xryoivu" alt="Joël Valenzuela profile picture" width="128" height="128" />
-  <h1 id="liveName">Joël Valenzuela</h1>
-  <p class="handle" id="liveHandle">@thedesertlynx</p>
-  <p class="bio" id="liveBio">Business development/marketing for Dash. Crypto and liberty lover. Living on crypto since 2015. Free State Project mover, content creator.</p>
-  <div class="donate-row" id="liveDonate">
-    <button class="donate" type="button" data-kind="shielded" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 4.2 4.9v6.4c0 5.1 3.3 8.9 7.8 11.2 4.5-2.3 7.8-6.1 7.8-11.2V4.9L12 1.8Z" fill="var(--icon)"/></svg>
-      <span>Shielded</span>
-    </button>
-    <button class="donate" type="button" data-kind="transparent" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="var(--icon)"/></svg>
-      <span>Transparent</span>
-    </button>
-  </div>
-  <nav class="links" id="liveLinks" aria-label="Links">
-    <a class="link" href="https://yap.pr/user/?id=BC6nzq4iDzknwaUQEei3HSNfVQ9FQgFRDGvUPRCyGEfA" target="_blank" rel="noopener">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.4 8.1 5.8 12 4.2l3.9 1.6 4.5-4.4.9 7.2-2 2.1c.8 2.2.3 4.4-1.3 6.3L12 22.6l-6-5.6c-1.6-1.9-2.1-4.1-1.3-6.3l-2-2.1Z"/><circle cx="9.3" cy="11.6" r="1.2" style="fill:var(--icon-bg)"/><circle cx="14.7" cy="11.6" r="1.2" style="fill:var(--icon-bg)"/><path d="M12 17.3l-1.5-1.7h3Z" style="fill:var(--icon-bg)"/></svg>
-      </span>
-      <span class="label">Yappr</span>
-      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <a class="link" href="https://x.com/thedesertLynx" target="_blank" rel="noopener">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg>
-      </span>
-      <span class="label">X</span>
-      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <a class="link" href="https://github.com/thedesertlynx" target="_blank" rel="noopener">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-      </span>
-      <span class="label">GitHub</span>
-      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <a class="link" href="https://www.youtube.com/@DigitalCashNetwork/" target="_blank" rel="noopener">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-      </span>
-      <span class="label">YouTube</span>
-      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </nav>
-  <footer>
-    <a href="https://dash.site" target="_blank" rel="noopener">Published on Dash Platform</a>
-  </footer>
-</main>
+<div class="app" id="top">
+<header class="top">
+  <a class="brand" href="#top" aria-label="Dash Site Wizard home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M10.6 13.4a4 4 0 0 0 5.66 0l2.4-2.4a4 4 0 1 0-5.66-5.66l-1.2 1.2a1 1 0 0 0 1.42 1.42l1.2-1.2a2 2 0 1 1 2.82 2.82l-2.4 2.4a2 2 0 0 0-2.82 0 1 1 0 0 0 1.42 1.42Z"/><path d="M13.4 10.6a4 4 0 0 0-5.66 0l-2.4 2.4a4 4 0 1 0 5.66 5.66l1.2-1.2a1 1 0 0 0-1.42-1.42l-1.2 1.2a2 2 0 1 1-2.82-2.82l2.4-2.4a2 2 0 0 0 2.82 0 1 1 0 0 0-1.42-1.42Z"/></svg>
+    </span>
+    <span><b>Dash Site Wizard</b><small>Build a link-in-bio site for Dash Platform</small></span>
+  </a>
+  <a class="ref" href="https://thedesertlynx.dash.site/" target="_blank" rel="noopener noreferrer">See the reference site ↗</a>
+</header>
 
-<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
-  <div class="modal-card">
-    <h2 id="qrTitle"></h2>
-    <div class="qr-box" id="qrBox"></div>
-    <p class="addr" id="qrAddr" title="Click to copy"></p>
-    <p class="copy-hint" id="qrHint">Click the address to copy</p>
-    <button class="modal-close" type="button" id="qrClose">Close</button>
-  </div>
+<section class="intro">
+  <p class="eyebrow">Dash Sites · Setup wizard</p>
+  <h1>Set up a links site like <span class="refname">thedesertlynx.dash.site</span></h1>
+  <p class="lede">Answer four short steps. The wizard builds a single self-contained <code>index.html</code> in that profile-and-links style: avatar, bio, social links, and optional Dash donation QR buttons. Publish it under your own <code>.dash</code> name — no server, no hosting bill.</p>
+</section>
+
+<nav aria-label="Wizard steps">
+  <ol class="steprail">
+    <li><button type="button" class="stepbtn active" data-step="0" aria-current="step"><span class="num">1</span><span>Profile</span></button></li>
+    <li><button type="button" class="stepbtn" data-step="1"><span class="num">2</span><span>Links</span></button></li>
+    <li><button type="button" class="stepbtn" data-step="2"><span class="num">3</span><span>Donations</span></button></li>
+    <li><button type="button" class="stepbtn" data-step="3"><span class="num">4</span><span>Finish &amp; publish</span></button></li>
+  </ol>
+</nav>
+<div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
+
+<div class="layout">
+  <section class="panel" aria-labelledby="stepHeading">
+
+    <div class="step" data-step="0">
+      <h2 id="stepHeading">1 · Who is on the page</h2>
+      <p class="sub">The top of the reference site: a round avatar, a name, a handle, and one short bio.</p>
+      <div class="fetch-box">
+        <span class="lbl" id="yapprModeLabel">Import a Yappr profile</span>
+        <div class="sync-modes" role="radiogroup" aria-labelledby="yapprModeLabel">
+          <label class="sync-mode selected" id="modeFetchLabel">
+            <input type="radio" name="yapprMode" id="modeFetch" value="fetch" checked>
+            <span><b>Fetch once</b><small>Read the profile and fill these fields. Edit and publish as usual; later Yappr changes need a new fetch and republish.</small></span>
+          </label>
+          <label class="sync-mode" id="modeSyncLabel">
+            <input type="radio" name="yapprMode" id="modeSync" value="sync">
+            <span><b>Yappr auto-sync</b><small>The published page reads your live Yappr profile from Dash Platform, so changes there appear on the site automatically — no republishing.</small></span>
+          </label>
+        </div>
+        <label class="lbl" for="f-yappr">Yappr profile link, identity ID, or .dash name</label>
+        <div class="fetch-row">
+          <input id="f-yappr" type="text" placeholder="https://yap.pr/user/?id=…" autocapitalize="none" spellcheck="false">
+          <button type="button" class="btn small" id="fetchYappr">Fetch profile</button>
+        </div>
+        <p class="hint">Paste a <code>yap.pr/user/?id=…</code> link, its 32-byte identity ID, or a <code>.dash</code> name. The wizard reads the public DashPay profile, DPNS names, and any published Yappr extension, then fills the fields below. In auto-sync mode the generated page keeps name, handle, bio, avatar, links and donation addresses in step with your live Yappr profile; palette, title and description stay as you set them.</p>
+        <p class="status" id="yapprStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="fields">
+        <div class="two">
+          <div class="field">
+            <label class="lbl" for="f-name">Display name</label>
+            <input id="f-name" data-field="name" type="text" placeholder="Your Name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-handle">Handle</label>
+            <input id="f-handle" data-field="handle" type="text" placeholder="@yourhandle" autocapitalize="none" spellcheck="false">
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-bio">Short bio</label>
+          <textarea id="f-bio" data-field="bio" placeholder="Who you are and what you make." rows="3"></textarea>
+          <p class="hint">Keep it to one or two lines. It also becomes the page description unless you override it in step 4.</p>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-avatar">Avatar image URL <span style="text-transform:none;font-weight:600">(optional)</span></label>
+          <input id="f-avatar" data-field="avatar" type="url" placeholder="https://… or ipfs://…" autocapitalize="none" spellcheck="false">
+          <p class="hint">An HTTPS image link (the reference uses an IPFS-hosted portrait). Leave it empty and the wizard draws a round initials emblem instead.</p>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-dpns">Your <code>.dash</code> name <span style="text-transform:none;font-weight:600">(optional)</span></label>
+          <input id="f-dpns" data-field="dpns" type="text" placeholder="yourname" autocapitalize="none" spellcheck="false">
+          <p class="hint">Shown only in the finish summary as a reminder; the wizard does not register names. Shorter all-letter names may need a masternode vote — include a digit 2–9 or use 20+ characters for instant registration.</p>
+        </div>
+      </div>
+      <div class="panel-nav">
+        <span class="step-count">Step 1 of 4</span>
+        <button type="button" class="btn primary" id="next0">Next: Links →</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="1" hidden>
+      <h2>2 · Links people can tap</h2>
+      <p class="sub">One row per link. The reference shows four big tap targets with an icon, a label, and a right arrow.</p>
+      <div class="fields">
+        <div id="linkRows" aria-label="Link rows"></div>
+        <div>
+          <button type="button" class="btn small" id="addLink">+ Add a link</button>
+          <span class="hint" id="linkLimitHint"></span>
+        </div>
+        <div class="callout">URLs without a scheme get <b>https://</b> added automatically. Labels are free text. Choose an icon; <b>Yappr</b>, <b>X</b>, <b>GitHub</b>, and <b>YouTube</b> are the reference's four.</div>
+      </div>
+      <div class="panel-nav">
+        <button type="button" class="btn" id="back1">← Profile</button>
+        <span class="step-count">Step 2 of 4</span>
+        <button type="button" class="btn primary" id="next1">Next: Donations →</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="2" hidden>
+      <h2 id="donHeading">3 · Dash donation buttons <span style="font-weight:500;color:var(--muted)">(optional)</span></h2>
+      <p class="sub">The reference site has two compact donation buttons — <b>Shielded</b> and <b>Transparent</b>. Each opens a QR code and a copyable address in a modal, drawn entirely in the page.</p>
+      <div class="fields">
+        <div class="field">
+          <label class="lbl" for="f-shielded">Shielded Dash address</label>
+          <input id="f-shielded" data-field="shielded" type="text" placeholder="dash1…" autocapitalize="none" spellcheck="false">
+          <p class="hint">From your DashPay shielded wallet. Leave empty if you do not want a Shielded button.</p>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-transparent">Transparent Dash address</label>
+          <input id="f-transparent" data-field="transparent" type="text" placeholder="X…" autocapitalize="none" spellcheck="false">
+          <p class="hint">A regular Dash address starting with X. Leave empty if you do not want a Transparent button.</p>
+        </div>
+        <div class="callout">The generated page encodes each address as a QR code inside the browser. No service or external script is contacted when someone taps a donation button. Leave both empty and the donation row is omitted completely.</div>
+      </div>
+      <div class="panel-nav">
+        <button type="button" class="btn" id="back2">← Links</button>
+        <span class="step-count">Step 3 of 4</span>
+        <button type="button" class="btn primary" id="next2">Next: Finish →</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="3" hidden>
+      <h2>4 · Look, export, publish</h2>
+      <p class="sub">Pick the palette, check the live preview, download the finished file — or publish it straight to Dash.Site from this page with DashPay or your authentication key.</p>
+      <div class="fields">
+        <div class="field">
+          <label class="lbl" for="f-theme">Palette</label>
+          <select id="f-theme" data-field="theme">
+            <option value="midnight">Midnight — same dark navy look as the reference</option>
+            <option value="auto">System — Midnight by night, Daylight by day</option>
+            <option value="daylight">Daylight — light version of the same layout</option>
+          </select>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label class="lbl" for="f-title">Page title <span style="text-transform:none;font-weight:600">(optional)</span></label>
+            <input id="f-title" data-field="title" type="text" placeholder="Your Name · Links">
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-description">Meta description <span style="text-transform:none;font-weight:600">(optional)</span></label>
+            <input id="f-description" data-field="description" type="text" placeholder="Defaults to your bio">
+          </div>
+        </div>
+        <div class="export">
+          <h3>Your finished site</h3>
+          <p class="size-line" id="sizeLine">index.html · one self-contained file</p>
+          <div class="actions">
+            <button type="button" class="btn primary" id="downloadBtn">Download index.html</button>
+            <button type="button" class="btn" id="copyBtn">Copy HTML</button>
+            <button type="button" class="btn" id="resetBtn">Reset to sample</button>
+          </div>
+          <p class="status" id="status" aria-live="polite"></p>
+        </div>
+
+        <section class="direct-publish" id="dpPanel" aria-labelledby="dpTitle">
+          <h3 id="dpTitle">Publish directly to Dash.Site</h3>
+          <p class="dp-sub">The same sign-in choices as <a href="https://dash.site/new" target="_blank" rel="noopener noreferrer">dash.site/new ↗</a>: approve in DashPay, or sign in with a private key. Your key stays in this tab and is not stored.</p>
+
+          <div id="dpSignIn">
+            <div id="dpWalletStart">
+              <p class="dp-copy">Approve <b>Dash Sites</b> in DashPay, on your phone or your computer. Your keys stay in the wallet: this page gets a key that can only publish sites, with a spending limit and an end date you set.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" id="dpWalletBtn">Sign in with DashPay</button>
+              </div>
+              <p class="hint">Works with DashPay for Android 11.9.2 or later, Dash Wallet for iOS 9.1.4 or later and the desktop Dash Wallet (DashPay Desktop) 1.0.0-rc.2 or later.</p>
+            </div>
+
+            <div id="dpWalletRequest" class="dp-scan" hidden>
+              <div class="dp-scan-text">
+                <p><b>Approve in DashPay</b></p>
+                <a id="dpWalletLink" class="applink">Open in DashPay</a>
+                <p class="hint">Open in DashPay works on this device, phone or computer. To use DashPay on another phone, scan the QR code with it: More, Tools, Connections, then Scan QR.</p>
+                <p class="hint">Approve only a request shown on or opened from <b id="dpWalletOrigin"></b>, and keep it private: anyone who scans or opens it can answer it.</p>
+                <p class="status"><span id="dpWalletStatus" aria-live="polite"></span> <span id="dpWalletCountdown"></span></p>
+                <button type="button" class="btn small" id="dpWalletCancel">Cancel</button>
+              </div>
+              <div id="dpWalletQr" class="dp-qr" role="img" aria-label="Sign-in code for DashPay"></div>
+            </div>
+
+            <div id="dpWalletConfirm" class="dp-confirm" hidden>
+              <p>A wallet answered as <b id="dpWalletName"></b></p>
+              <p><code id="dpWalletIdentity"></code></p>
+              <p class="hint">Check that this is the name and identity your wallet shows. Anyone who saw the code could have answered it. This page may spend up to <b id="dpWalletTerms"></b>.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" id="dpWalletContinue">Continue</button>
+                <button type="button" class="btn" id="dpWalletReject">That is not me</button>
+              </div>
+            </div>
+
+            <p class="status" id="dpWalletProgress" aria-live="polite"></p>
+            <p class="status error" id="dpWalletError" role="alert"></p>
+
+            <details id="dpKeySignin">
+              <summary>Sign in with a private key instead</summary>
+              <form id="dpKeyForm" autocomplete="off">
+                <div class="field">
+                  <label class="lbl" for="dpIdentity">Identity ID or name</label>
+                  <input id="dpIdentity" type="text" placeholder="alice.dash" spellcheck="false" autocapitalize="none">
+                </div>
+                <div class="field">
+                  <label class="lbl" for="dpKey">Private key</label>
+                  <input id="dpKey" type="password" placeholder="WIF, starts with c, X or 7" spellcheck="false" autocomplete="off">
+                </div>
+                <p class="hint">An authentication key of the identity, high or critical level. It signs what you publish and stays in this tab: it is not stored or sent anywhere.</p>
+                <div class="actions">
+                  <button type="submit" class="btn" id="dpKeyBtn">Sign in</button>
+                  <label class="filepick">Load an identity file<input id="dpIdentityFile" type="file" accept=".json,application/json"></label>
+                </div>
+                <p class="status error" id="dpKeyError" role="alert"></p>
+                <p class="hint">No identity yet? <a href="https://bridge.thepasta.org/" target="_blank" rel="noopener">Create one with Dash Bridge</a>, then load the file it saves.</p>
+              </form>
+            </details>
+          </div>
+
+          <p class="status" id="dpSignedOut" role="status"></p>
+
+          <div id="dpSignedIn" hidden>
+            <p class="dp-who">Signed in as <code id="dpWho"></code></p>
+            <p class="dp-balance">Balance <b id="dpBalance"></b> <span id="dpAllowance" hidden>· Your wallet lets this page spend <b id="dpAllowanceLeft"></b>.</span></p>
+            <div class="actions">
+              <button type="button" class="btn small" id="dpSignOut">Sign out</button>
+            </div>
+            <p class="hint" id="dpAutoSignout">For your safety you are signed out after publishing, after 10 minutes without activity, and when the key expires. Signing out forgets the key here; to end it for good, remove the connection in DashPay.</p>
+
+            <div class="dp-names-block">
+              <p class="lbl">Choose the <code>.dash</code> name to publish</p>
+              <div id="dpNames" class="chips" role="radiogroup" aria-label="Your .dash names"></div>
+              <p class="hint" id="dpNamesEmpty" hidden>This identity has no names yet. Register a name in DashPay or at dash.site/new, then choose it here.</p>
+              <details id="dpOtherNameDetails">
+                <summary>A name is missing from the list</summary>
+                <form id="dpOtherForm" class="inline">
+                  <input id="dpOtherName" type="text" placeholder="name.dash" spellcheck="false" autocapitalize="none" aria-label="Name you own">
+                  <button class="btn small" type="submit">Use this name</button>
+                </form>
+                <p class="hint">Names you bought or received are not listed automatically.</p>
+              </details>
+              <p class="status error" id="dpNameError" role="alert"></p>
+              <p class="status" id="dpSiteStatus"></p>
+            </div>
+
+            <div id="dpReady" hidden>
+              <p class="dp-cost" id="dpCost" aria-live="polite">Working out what publishing costs…</p>
+              <div class="actions">
+                <button type="button" class="btn primary" id="dpPublishBtn" disabled>Publish to Dash.Site</button>
+              </div>
+              <progress id="dpProgress" hidden></progress>
+              <p class="status" id="dpPublishStatus" aria-live="polite"></p>
+              <p class="status error" id="dpPublishError" role="alert"></p>
+            </div>
+          </div>
+        </section>
+
+        <details class="manual-pub">
+          <summary>Or publish it manually at dash.site/new</summary>
+          <ol class="pub-steps">
+            <li>Open <a href="https://dash.site/new" target="_blank" rel="noopener noreferrer">dash.site/new ↗</a> and choose <b>Upload or import</b>, or drop the folder containing your downloaded <code>index.html</code>.</li>
+            <li>Sign in with DashPay and pick the <code>.dash</code> name you own. A new name can be registered in DashPay, or with the key sign-in path.</li>
+            <li>Review the one-time storage fee and publish. Your site appears at <code>https://&lt;name&gt;.dash.site/</code> within about a minute.</li>
+          </ol>
+        </details>
+        <p class="pub-target" id="targetHint"></p>
+      </div>
+      <div class="panel-nav">
+        <button type="button" class="btn" id="back3">← Donations</button>
+        <span class="step-count">Step 4 of 4</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="preview-panel" aria-label="Live preview">
+    <div class="preview-head">
+      <span>Live preview</span>
+      <button type="button" class="reload" id="reloadPreview" title="Reload preview">↻ Reload</button>
+    </div>
+    <iframe id="preview" title="Preview of the site being built" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+    <p class="preview-note">This is the actual generated page. Links and QR donation buttons work here; nothing leaves your browser until you sign in and publish.</p>
+  </aside>
+</div>
+
+<footer class="wizard-foot">
+  <span>Dash Site Wizard · files stay in your browser; your draft is saved locally.</span>
+  <span>Reference: <a href="https://thedesertlynx.dash.site/" target="_blank" rel="noopener noreferrer">thedesertlynx.dash.site</a> · <a href="https://dash.site" target="_blank" rel="noopener noreferrer">dash.site</a></span>
+</footer>
 </div>
 
 <script>
+"use strict";
 (function () {
-  "use strict";
-  var ADDRESSES = {
-    shielded: { title: "Shielded Dash donation", addr: "dash1zqh2txyejya6357a40nxjjhcwage6j7vzvs9utn0fhwn9malnfn5umg5zfk9rd5cdwu979qtult28" },
-    transparent: { title: "Transparent Dash donation", addr: "XoJnv6uV9wvWNTYshumVwL1xP5qeCJrpNJ" }
+  var KEY = "dash-site-wizard-draft-v1";
+  var MAX_LINKS = 12;
+
+  var ICONS = {
+    yappr: '<path d="M3.6 1.4 8.1 5.8 12 4.2l3.9 1.6 4.5-4.4.9 7.2-2 2.1c.8 2.2.3 4.4-1.3 6.3L12 22.6l-6-5.6c-1.6-1.9-2.1-4.1-1.3-6.3l-2-2.1Z"/><circle cx="9.3" cy="11.6" r="1.2" style="fill:var(--icon-bg)"/><circle cx="14.7" cy="11.6" r="1.2" style="fill:var(--icon-bg)"/><path d="M12 17.3l-1.5-1.7h3Z" style="fill:var(--icon-bg)"/>',
+    x: '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/>',
+    github: '<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>',
+    youtube: '<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>',
+    telegram: '<path d="M21.9 4.2 18.9 20.1c-.2 1.1-1 1.4-2 .8l-5.5-4-2.7 2.5c-.3.3-.6.5-1.1.5l-.4-5 9.3-8.4c.4-.4-.2-.4-.9 0l-11.4 7.2-4.9-1.5c-1.1-.4-1.1-1.1.2-1.6l19.2-7.4c.9-.4 1.7.2 1.4 1.2Z"/>',
+    instagram: '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2"/>',
+    website: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.4 12h17.2M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    mail: '<rect x="3.2" y="5.2" width="17.6" height="13.6" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 7.2 12 13l8-5.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+    link: '<path d="M10.6 13.4a4 4 0 0 0 5.66 0l2.4-2.4a4 4 0 1 0-5.66-5.66l-1.2 1.2a1 1 0 0 0 1.42 1.42l1.2-1.2a2 2 0 1 1 2.82 2.82l-2.4 2.4a2 2 0 0 0-2.82 0 1 1 0 0 0 1.42 1.42ZM13.4 10.6a4 4 0 0 0-5.66 0l-2.4 2.4a4 4 0 1 0 5.66 5.66l1.2-1.2a1 1 0 0 0-1.42-1.42l-1.2 1.2a2 2 0 1 1-2.82-2.82l2.4-2.4a2 2 0 0 0 2.82 0 1 1 0 0 0-1.42-1.42Z"/>'
   };
-  var EXP = new Array(256), LOG = new Array(256);
+  var ICON_OPTIONS = [
+    ["website","Website"],["yappr","Yappr"],["x","X"],["github","GitHub"],
+    ["youtube","YouTube"],["telegram","Telegram"],["instagram","Instagram"],["mail","Email"],["link","Link"]
+  ];
+
+  var THEMES = {
+    midnight: {
+      scheme: "dark",
+      vars: {bg:"#0a0c12",glow:"#1b2438",ink:"#e8eaf0",muted:"#7e88a3",bio:"#9aa3b5",card:"#131722",hover:"#1a2032",line:"#232a3d",lineHover:"#3d4a6b",avatarLine:"#2a3350",avatarShadow:"rgba(0,0,0,.55)",iconBg:"#1b2233",icon:"#7cc4ff",footer:"#5b6478",footerLink:"#7c86a0",overlay:"rgba(5,7,12,.78)",modalLine:"#2a3350",modalShadow:"rgba(0,0,0,.6)",addr:"#c6cddd",hint:"#6d7791",closeHover:"#232c44",qr:"#ffffff"}
+    },
+    daylight: {
+      scheme: "light",
+      vars: {bg:"#f4f7fb",glow:"#dbeafe",ink:"#152033",muted:"#62708a",bio:"#5d6c84",card:"#ffffff",hover:"#eef4fb",line:"#d7e0ef",lineHover:"#9fb6d6",avatarLine:"#c8d7ea",avatarShadow:"rgba(24,44,78,.22)",iconBg:"#e7effa",icon:"#2563eb",footer:"#71809c",footerLink:"#536a91",overlay:"rgba(15,23,42,.46)",modalLine:"#c8d7ea",modalShadow:"rgba(24,44,78,.35)",addr:"#334155",hint:"#6b7b96",closeHover:"#e7effa",qr:"#ffffff"}
+    }
+  };
+
+  function sampleState() {
+    return {
+      name: "Your Name",
+      handle: "@yourhandle",
+      bio: "A short bio — who you are, what you build, and where people can find your work.",
+      avatar: "",
+      dpns: "yourname",
+      links: [
+        {label:"Yappr", url:"https://yap.pr/", icon:"yappr"},
+        {label:"X", url:"https://x.com/yourhandle", icon:"x"},
+        {label:"GitHub", url:"https://github.com/yourhandle", icon:"github"},
+        {label:"YouTube", url:"https://youtube.com/@yourchannel", icon:"youtube"}
+      ],
+      shielded: "",
+      transparent: "",
+      yapprInput: "",
+      yapprId: "",
+      yapprSync: false,
+      theme: "midnight",
+      title: "",
+      description: ""
+    };
+  }
+
+  var state = sampleState();
+  var step = 0;
+  var previewTimer = 0;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function escAttr(s) { return esc(s).replace(/\r?\n/g, " "); }
+  function trim(s) { return String(s == null ? "" : s).trim(); }
+  function validIdentityId(v) {
+    return typeof v === "string" && /^[1-9A-HJ-NP-Za-km-z]{32,50}$/.test(v);
+  }
+  function jsonForScript(v) {
+    return JSON.stringify(v)
+      .replace(/</g, "\\u003c")
+      .replace(/>/g, "\\u003e")
+      .replace(/&/g, "\\u0026")
+      .replace(/\u2028/g, "\\u2028")
+      .replace(/\u2029/g, "\\u2029");
+  }
+  function cleanUrl(s) {
+    var v = trim(s);
+    if (!v) return "";
+    if (/^(https?:\/\/|mailto:)/i.test(v)) return v;
+    if (/^(javascript:|data:|vbscript:)/i.test(v)) return "";
+    if (v.indexOf("//") === 0) return "https:" + v;
+    return "https://" + v.replace(/^\/+/, "");
+  }
+  function cleanAvatarUrl(s) {
+    var v = trim(s);
+    if (!v) return "";
+    if (/^https?:\/\//i.test(v)) return v;
+    if (/^ipfs:\/\//i.test(v)) return "https://ipfs.io/ipfs/" + v.replace(/^ipfs:\/\//i, "");
+    if (v.indexOf("//") === 0) return "https:" + v;
+    return "";
+  }
+  function initials(name) {
+    var parts = trim(name).split(/\s+/).filter(Boolean);
+    if (!parts.length) return "?";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+  }
+  function normHandle(h) {
+    var v = trim(h);
+    if (!v) return "@yourhandle";
+    return v.charAt(0) === "@" ? v : "@" + v;
+  }
+  function faviconUri(letter) {
+    var L = escAttr(trim(letter) || "D").slice(0, 2);
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23f7931a'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='sans-serif' font-weight='bold' fill='%230a0c12'>" + L + "</text></svg>";
+    return "data:image/svg+xml," + svg;
+  }
+
+  // QR encoder + donation modal wiring, embedded verbatim into the generated page.
+  var QR_JS = `  var EXP = new Array(256), LOG = new Array(256);
   for (var i = 0; i < 8; i++) EXP[i] = 1 << i;
   for (i = 8; i < 256; i++) EXP[i] = EXP[i - 4] ^ EXP[i - 5] ^ EXP[i - 6] ^ EXP[i - 8];
   for (i = 0; i < 255; i++) LOG[EXP[i]] = i;
@@ -345,7 +821,2238 @@ footer a:hover{text-decoration:underline}
     } else {
       hintEl.textContent = 'Select it manually to copy';
     }
+  });`;
+
+  // Embedded only in auto-sync pages: the page reads the live Yappr/DashPay
+  // profile directly from Dash Platform mainnet, while the baked snapshot
+  // stays visible immediately and if live sync is unavailable.
+  var LIVE_SYNC_JS = `  (function () {
+    "use strict";
+    if (window.location && (window.location.protocol === "about:" || window.location.href === "about:srcdoc")) return;
+    var SYNC = LIVE;
+    var SDK_URL = "https://cdn.jsdelivr.net/npm/@dashevo/evo-sdk@5.1.2/dist/evo-sdk.module.js";
+    var CONTRACTS = { dashpay: "Bwr4WHCPz5rFVAD87RqTs3izo4zpzwsEdKPWUT1NS1C7", yappr: "2rPUcHxGxY9mN3BmcWywUEBtjv6jHzet33dif2cXfhqG", dpns: "GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec" };
+    var B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    var BECH32 = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+    var PLATFORM_LABELS = { email: "Email", signal: "Signal", twitter: "Twitter/X", github: "GitHub", discord: "Discord", telegram: "Telegram", youtube: "YouTube", twitch: "Twitch", instagram: "Instagram", linkedin: "LinkedIn", mastodon: "Mastodon", nostr: "Nostr", other: "Other" };
+    var PLATFORM_ICONS = { email: "mail", twitter: "x", github: "github", telegram: "telegram", youtube: "youtube", instagram: "instagram" };
+    var DICEBEAR_STYLES = { adventurer: 1, "adventurer-neutral": 1, avataaars: 1, "avataaars-neutral": 1, "big-ears": 1, "big-ears-neutral": 1, "big-smile": 1, bottts: 1, "bottts-neutral": 1, croodles: 1, "croodles-neutral": 1, "fun-emoji": 1, icons: 1, identicon: 1, initials: 1, lorelei: 1, "lorelei-neutral": 1, micah: 1, miniavs: 1, notionists: 1, "notionists-neutral": 1, "open-peeps": 1, personas: 1, "pixel-art": 1, "pixel-art-neutral": 1, rings: 1, shapes: 1, thumbs: 1 };
+    var syncing = false;
+    var sdkPromise = null;
+    var lastSig = "";
+    var noteEl = document.getElementById("liveSyncNote");
+
+    function setSyncNote(text) { if (noteEl) noteEl.textContent = text; }
+    function trim(v) { return String(v == null ? "" : v).trim(); }
+    function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function asString(v) { return typeof v === "string" ? v : ""; }
+    function initials(name) {
+      var parts = trim(name).split(/\\s+/).filter(Boolean);
+      if (!parts.length) return "?";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+    }
+    function faviconUri(letter) {
+      var L = esc(trim(letter) || "D").slice(0, 2);
+      var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23f7931a'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='sans-serif' font-weight='bold' fill='%230a0c12'>" + L + "</text></svg>";
+      return "data:image/svg+xml," + svg;
+    }
+    function metaByName(name) { return document.querySelector('meta[name="' + name + '"]'); }
+    function metaByProp(prop) { return document.querySelector('meta[property="' + prop + '"]'); }
+    function setNamedMeta(name, content) {
+      var m = metaByName(name);
+      if (!m) { m = document.createElement("meta"); m.setAttribute("name", name); document.head.appendChild(m); }
+      m.setAttribute("content", content);
+    }
+    function setPropMeta(prop, content) {
+      var m = metaByProp(prop);
+      if (!m) { m = document.createElement("meta"); m.setAttribute("property", prop); document.head.appendChild(m); }
+      m.setAttribute("content", content);
+    }
+    function updateHead(name, bio, avatarUrl) {
+      if (!SYNC.customTitle) {
+        var title = name + " \\u00b7 Links";
+        document.title = title;
+        setPropMeta("og:title", title);
+      }
+      if (!SYNC.customDescription) {
+        var desc = bio.replace(/\\s+/g, " ").slice(0, 160);
+        setNamedMeta("description", desc);
+        setPropMeta("og:description", desc);
+      }
+      var fav = document.querySelector('link[rel="icon"]');
+      if (fav) fav.setAttribute("href", faviconUri(initials(name)));
+      var og = metaByProp("og:image");
+      if (/^https?:\\/\\//i.test(avatarUrl)) {
+        if (!og) { og = document.createElement("meta"); og.setAttribute("property", "og:image"); document.head.appendChild(og); }
+        og.setAttribute("content", avatarUrl);
+      } else if (og && og.parentNode) {
+        og.parentNode.removeChild(og);
+      }
+    }
+
+    function fallbackAvatar(name) {
+      var d = document.createElement("div");
+      d.id = "liveAvatar"; d.className = "avatar avatar-fallback";
+      d.setAttribute("role", "img"); d.setAttribute("aria-label", name + " profile emblem");
+      var s = document.createElement("span"); s.textContent = initials(name); d.appendChild(s);
+      return d;
+    }
+    function updateAvatar(url, name) {
+      var oldEl = document.getElementById("liveAvatar");
+      if (!oldEl || !oldEl.parentNode) return;
+      var want = trim(url);
+      if (want && oldEl.tagName === "IMG" && oldEl.getAttribute("src") === want) {
+        oldEl.setAttribute("alt", name + " profile picture");
+        return;
+      }
+      if (!want) {
+        if (oldEl.className.indexOf("avatar-fallback") >= 0) {
+          oldEl.setAttribute("aria-label", name + " profile emblem");
+          var span = oldEl.querySelector("span");
+          if (span) span.textContent = initials(name);
+        } else {
+          oldEl.parentNode.replaceChild(fallbackAvatar(name), oldEl);
+        }
+        return;
+      }
+      var img = document.createElement("img");
+      img.id = "liveAvatar"; img.className = "avatar"; img.src = want;
+      img.alt = name + " profile picture"; img.width = 128; img.height = 128;
+      img.onerror = function () { if (img.parentNode) img.parentNode.replaceChild(fallbackAvatar(name), img); };
+      oldEl.parentNode.replaceChild(img, oldEl);
+    }
+
+    function renderDonations(donations) {
+      donations = donations || {};
+      ADDRESSES = {};
+      var row = document.getElementById("liveDonate");
+      if (!row) return;
+      row.innerHTML = "";
+      if (trim(donations.shielded)) {
+        ADDRESSES.shielded = { title: "Shielded Dash donation", addr: trim(donations.shielded) };
+        var sb = document.createElement("button");
+        sb.className = "donate"; sb.type = "button"; sb.setAttribute("data-kind", "shielded"); sb.setAttribute("aria-haspopup", "dialog");
+        sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 4.2 4.9v6.4c0 5.1 3.3 8.9 7.8 11.2 4.5-2.3 7.8-6.1 7.8-11.2V4.9L12 1.8Z" fill="var(--icon)"/></svg><span>Shielded</span>';
+        row.appendChild(sb);
+      }
+      if (trim(donations.transparent)) {
+        ADDRESSES.transparent = { title: "Transparent Dash donation", addr: trim(donations.transparent) };
+        var tb = document.createElement("button");
+        tb.className = "donate"; tb.type = "button"; tb.setAttribute("data-kind", "transparent"); tb.setAttribute("aria-haspopup", "dialog");
+        tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="var(--icon)"/></svg><span>Transparent</span>';
+        row.appendChild(tb);
+      }
+      row.hidden = !(shieldedHas(donations));
+      if (modal && modal.classList.contains("open")) closeQR();
+    }
+    function shieldedHas(donations) { return !!(trim(donations.shielded) || trim(donations.transparent)); }
+
+    function hostLabel(url) { return String(url).replace(/^https?:\\/\\//i, "").replace(/\\/.*$/, ""); }
+    function renderLinks(links) {
+      var nav = document.getElementById("liveLinks");
+      if (!nav) return;
+      nav.innerHTML = "";
+      var count = 0;
+      (Array.isArray(links) ? links : []).slice(0, 12).forEach(function (l) {
+        var url = trim(l && l.url);
+        if (!url) return;
+        var icon = l.icon && ICON_SVG[l.icon] ? l.icon : "link";
+        var label = trim(l.label) || hostLabel(url);
+        var a = document.createElement("a");
+        a.className = "link"; a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.innerHTML = '<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON_SVG[icon] + '</svg></span><span class="label">' + esc(label) + '</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        nav.appendChild(a);
+        count++;
+      });
+      nav.hidden = count === 0;
+    }
+
+    function applyLiveProfile(p) {
+      var name = trim(p.displayName) || SYNC.snapshot.name || "Your Name";
+      var username = trim(p.username).replace(/^@/, "");
+      var handle = username ? "@" + username : (SYNC.snapshot.handle || "@yourhandle");
+      var bio = trim(p.bio) || SYNC.snapshot.bio || "";
+      var avatar = trim(p.avatarUrl) || SYNC.snapshot.avatarUrl || "";
+      var donations = p.donations || { shielded: "", transparent: "" };
+      var links = Array.isArray(p.links) ? p.links : [];
+      updateAvatar(avatar, name);
+      var nameEl = document.getElementById("liveName");
+      if (nameEl) nameEl.textContent = name;
+      var handleEl = document.getElementById("liveHandle");
+      if (handleEl) handleEl.textContent = handle.charAt(0) === "@" ? handle : "@" + handle;
+      var bioEl = document.getElementById("liveBio");
+      if (bioEl) bioEl.innerHTML = esc(bio).replace(/\\r?\\n/g, "<br>");
+      renderDonations(donations);
+      renderLinks(links);
+      updateHead(name, bio, avatar);
+      setSyncNote("Synced live with Yappr");
+    }
+
+    function toPlain(doc) {
+      if (!doc) return null;
+      if (typeof doc.toJSON === "function") { try { return doc.toJSON(); } catch (e) {} }
+      return doc;
+    }
+    function docsOf(result) {
+      if (!result) return [];
+      if (result instanceof Map) return Array.from(result.values()).map(toPlain);
+      if (Array.isArray(result)) return result.map(toPlain);
+      if (Array.isArray(result.documents)) return result.documents.map(toPlain);
+      if (typeof result.toJSON === "function") {
+        var j = result.toJSON();
+        if (Array.isArray(j)) return j.map(toPlain);
+        if (j && Array.isArray(j.documents)) return j.documents.map(toPlain);
+      }
+      return [];
+    }
+    function contentOf(doc) {
+      if (!doc) return {};
+      if (doc.data && typeof doc.data === "object" && !Array.isArray(doc.data)) return doc.data;
+      return doc;
+    }
+    function stringList(value) {
+      if (Array.isArray(value)) return value.filter(function (v) { return typeof v === "string"; });
+      if (typeof value === "string") {
+        try { var parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed.filter(function (v) { return typeof v === "string"; }) : []; }
+        catch (e) { return []; }
+      }
+      return [];
+    }
+    function decodeSocialLinks(value) {
+      var entries = [];
+      if (Array.isArray(value)) entries = value;
+      else if (typeof value === "string") { try { var parsed = JSON.parse(value); if (Array.isArray(parsed)) entries = parsed; } catch (e) {} }
+      var links = [];
+      for (var i = 0; i < entries.length; i++) {
+        var entry = entries[i];
+        if (typeof entry === "string") {
+          var colon = entry.indexOf(":");
+          if (colon <= 0 || colon === entry.length - 1) continue;
+          links.push({ platform: entry.slice(0, colon).trim().toLowerCase(), handle: entry.slice(colon + 1).trim() });
+        } else if (entry && typeof entry === "object") {
+          var platform = typeof entry.platform === "string" ? entry.platform.trim().toLowerCase() : "";
+          var handle = typeof entry.handle === "string" ? entry.handle.trim() : "";
+          if (platform && handle) links.push({ platform: platform, handle: handle });
+        }
+      }
+      return links;
+    }
+    function socialLinkUrl(platform, handle) {
+      var trimmed = trim(handle);
+      if (!trimmed) return null;
+      var clean = encodeURIComponent(trimmed.replace(/^@/, ""));
+      switch (platform) {
+        case "twitter": return "https://x.com/" + clean;
+        case "github": return "https://github.com/" + clean;
+        case "telegram": return "https://t.me/" + clean;
+        case "youtube": return clean ? "https://www.youtube.com/@" + clean : null;
+        case "twitch": return "https://twitch.tv/" + clean;
+        case "instagram": return "https://instagram.com/" + clean;
+        case "linkedin": return "https://linkedin.com/in/" + clean;
+        case "email": {
+          var emailOnly = trimmed.split("?")[0];
+          return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(emailOnly) ? "mailto:" + encodeURIComponent(emailOnly) : null;
+        }
+        case "mastodon": {
+          var match = trimmed.match(/^@?([^@]+)@([a-zA-Z0-9.-]+)$/);
+          return match ? "https://" + match[2] + "/@" + encodeURIComponent(match[1]) : null;
+        }
+        case "other": {
+          if (/^https?:\\/\\//i.test(trimmed)) {
+            try { var u = new URL(trimmed); return u.protocol === "http:" || u.protocol === "https:" ? trimmed : null; } catch (e) { return null; }
+          }
+          return null;
+        }
+        default: return null;
+      }
+    }
+    function isHttpUrl(value) {
+      if (typeof value !== "string" || !value.trim()) return false;
+      try { var u = new URL(value.trim()); return u.protocol === "http:" || u.protocol === "https:"; } catch (e) { return false; }
+    }
+    function ipfsToHttp(uri) { return "https://gateway.pinata.cloud/ipfs/" + uri.replace(/^ipfs:\\/\\//i, "").replace(/^\\/+/, ""); }
+    function diceBearAvatar(style, seed) {
+      var safeStyle = DICEBEAR_STYLES[style] ? style : "thumbs";
+      var safeSeed = String(seed || "");
+      if (!safeSeed) return "";
+      return "https://api.dicebear.com/9.x/" + safeStyle + "/svg?seed=" + encodeURIComponent(safeSeed);
+    }
+    function decodeAvatar(extContent, baseContent, id) {
+      var extAvatar = asString(extContent.avatar).trim();
+      var baseAvatar = asString(baseContent.avatarUrl).trim();
+      var chosenExt = extAvatar && (/^(https?|ipfs):\\/\\//i.test(extAvatar) || extAvatar.indexOf('{"style"') === 0) ? extAvatar : "";
+      var raw = chosenExt || baseAvatar || extAvatar;
+      if (!raw) return diceBearAvatar("thumbs", id);
+      if (/^https?:\\/\\//i.test(raw)) return raw;
+      if (/^ipfs:\\/\\//i.test(raw)) return ipfsToHttp(raw);
+      var style = "thumbs", seed = raw;
+      try { var parsed = JSON.parse(raw); if (parsed && typeof parsed.seed === "string") seed = parsed.seed; if (parsed && typeof parsed.style === "string") style = parsed.style; } catch (e) {}
+      return diceBearAvatar(style, seed);
+    }
+    function parsePaymentUriEntries(value) {
+      var entries = stringList(value).map(function (s) { return s.trim(); }).filter(Boolean);
+      var dashEntries = [];
+      for (var i = 0; i < entries.length; i++) {
+        var match = /^dash:(.*)$/i.exec(entries[i]);
+        if (!match) continue;
+        var destination = match[1].split("?")[0].trim();
+        if (destination) dashEntries.push(destination);
+      }
+      return { entries: entries, dashEntries: dashEntries };
+    }
+    function bytesOf(value) {
+      if (value instanceof Uint8Array) return value;
+      if (Array.isArray(value) && value.length && typeof value[0] === "number") return new Uint8Array(value);
+      if (typeof value === "string" && value) {
+        try {
+          var bin = atob(value);
+          var out = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+          return out;
+        } catch (e) { return null; }
+      }
+      return null;
+    }
+    function b58encode(bytes) {
+      var n = 0n;
+      for (var i = 0; i < bytes.length; i++) n = n * 256n + BigInt(bytes[i]);
+      var out = "";
+      while (n > 0n) { out = B58[Number(n % 58n)] + out; n /= 58n; }
+      for (var j = 0; j < bytes.length && bytes[j] === 0; j++) out = "1" + out;
+      return out;
+    }
+    async function sha256(bytes) {
+      if (!window.crypto || !window.crypto.subtle) throw new Error("SHA-256 unavailable");
+      return new Uint8Array(await window.crypto.subtle.digest("SHA-256", bytes));
+    }
+    async function sha256d(bytes) { return await sha256(await sha256(bytes)); }
+    async function base58check(payload) {
+      var checksum = await sha256d(payload);
+      var full = new Uint8Array(payload.length + 4);
+      full.set(payload, 0); full.set(checksum.slice(0, 4), payload.length);
+      return b58encode(full);
+    }
+    function bech32Polymod(values) {
+      var GEN = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
+      var chk = 1;
+      for (var i = 0; i < values.length; i++) {
+        var top = chk >>> 25;
+        chk = (((chk & 0x1ffffff) << 5) ^ values[i]);
+        for (var g = 0; g < 5; g++) if ((top >>> g) & 1) chk ^= GEN[g];
+      }
+      return chk >>> 0;
+    }
+    function hrpExpand(hrp) {
+      var out = [];
+      for (var i = 0; i < hrp.length; i++) out.push(hrp.charCodeAt(i) >>> 5);
+      out.push(0);
+      for (var j = 0; j < hrp.length; j++) out.push(hrp.charCodeAt(j) & 31);
+      return out;
+    }
+    function convertBits(data, from, to, pad) {
+      var acc = 0, bits = 0, out = [];
+      for (var i = 0; i < data.length; i++) {
+        acc = (acc << from) | data[i];
+        bits += from;
+        while (bits >= to) { bits -= to; out.push((acc >> bits) & ((1 << to) - 1)); }
+      }
+      if (pad && bits > 0) out.push((acc << (to - bits)) & ((1 << to) - 1));
+      return out;
+    }
+    function bech32mEncode(hrp, bytes) {
+      var words = convertBits(Array.from(bytes), 8, 5, true);
+      var values = hrpExpand(hrp).concat(words).concat([0, 0, 0, 0, 0, 0]);
+      var chk = bech32Polymod(values) ^ 0x2bc830a3;
+      var checksum = [];
+      for (var i = 0; i < 6; i++) checksum.push((chk >>> (5 * (5 - i))) & 31);
+      var out = hrp + "1";
+      var data = words.concat(checksum);
+      for (var j = 0; j < data.length; j++) out += BECH32[data[j]];
+      return out;
+    }
+    async function transparentAddressFromCore(bytes) {
+      if (!bytes || bytes.length !== 21) return "";
+      var version = bytes[0] === 0 ? 76 : bytes[0] === 1 ? 16 : null;
+      if (version === null) return "";
+      try {
+        var payload = new Uint8Array(21);
+        payload[0] = version; payload.set(bytes.subarray(1), 1);
+        return await base58check(payload);
+      } catch (e) { return ""; }
+    }
+    async function shieldedAddressFromProfile(bytes) {
+      if (!bytes || bytes.length !== 43) return "";
+      try {
+        var payload = new Uint8Array(44);
+        payload[0] = 0x10; payload.set(bytes, 1);
+        return bech32mEncode("dash", payload);
+      } catch (e) { return ""; }
+    }
+    async function decodeDonations(paymentUris, extContent, baseContent) {
+      var shielded = "", transparent = "";
+      for (var i = 0; i < paymentUris.dashEntries.length; i++) {
+        var destination = paymentUris.dashEntries[i];
+        if (!shielded && /^dash1/i.test(destination)) shielded = destination;
+        else if (!transparent && /^[X7]/.test(destination)) transparent = destination;
+      }
+      if (!shielded) {
+        var fromProfile = await shieldedAddressFromProfile(bytesOf(baseContent.shieldedAddress));
+        if (fromProfile) shielded = fromProfile;
+      }
+      if (!transparent) {
+        var fromCore = await transparentAddressFromCore(bytesOf(baseContent.corePaymentAddress));
+        if (fromCore) transparent = fromCore;
+      }
+      return { shielded: shielded, transparent: transparent };
+    }
+    function earliestUsername(dpnsDocs, id) {
+      var entries = [];
+      for (var i = 0; i < dpnsDocs.length; i++) {
+        var doc = dpnsDocs[i];
+        var content = contentOf(doc);
+        var label = asString(content.label) || asString(content.normalizedLabel);
+        var recordsIdentity = (doc && doc.records && doc.records.identity) || (content && content.records && content.records.identity) || "";
+        var createdAt = Number((doc && doc.$createdAt != null ? doc.$createdAt : content && content.$createdAt) || 0);
+        if (label && (!recordsIdentity || recordsIdentity === id)) entries.push({ label: label, createdAt: createdAt });
+      }
+      var unique = {};
+      for (var j = 0; j < entries.length; j++) {
+        var key = entries[j].label.toLowerCase();
+        if (!unique[key] || entries[j].createdAt < unique[key].createdAt) unique[key] = entries[j];
+      }
+      var labels = Object.keys(unique).sort(function (a, b) { return unique[a].createdAt - unique[b].createdAt || a.localeCompare(b); });
+      return labels.length ? unique[labels[0]].label : "";
+    }
+    async function fetchLiveProfile(sdk) {
+      var id = SYNC.id;
+      var settled = await Promise.allSettled([
+        sdk.documents.query({ dataContractId: CONTRACTS.dashpay, documentTypeName: "profile", where: [["$ownerId", "==", id]], limit: 1 }),
+        sdk.documents.query({ dataContractId: CONTRACTS.yappr, documentTypeName: "yapprProfile", where: [["$ownerId", "==", id]], limit: 1 }),
+        sdk.documents.query({ dataContractId: CONTRACTS.dpns, documentTypeName: "domain", where: [["records.identity", "==", id]], limit: 100 })
+      ]);
+      var baseR = settled[0], extR = settled[1], dpnsR = settled[2];
+      if (baseR.status === "rejected") throw new Error("DashPay profile read failed: " + (baseR.reason && baseR.reason.message ? baseR.reason.message : baseR.reason));
+      var baseDoc = docsOf(baseR.value)[0] || null;
+      var baseContent = contentOf(baseDoc) || {};
+      var extDoc = null, extContent = {};
+      if (extR.status === "fulfilled") { extDoc = docsOf(extR.value)[0] || null; extContent = contentOf(extDoc) || {}; }
+      var dpnsDocs = dpnsR.status === "fulfilled" ? docsOf(dpnsR.value) : [];
+      if (!baseDoc && !extDoc) throw new Error("No DashPay or Yappr profile found on mainnet.");
+      var displayName = asString(baseContent.displayName) || asString(extContent.displayName);
+      var bio = asString(baseContent.publicMessage) || asString(extContent.bio);
+      var avatarUrl = decodeAvatar(extContent, baseContent, id);
+      var website = isHttpUrl(extContent.website) ? extContent.website.trim() : "";
+      var socialLinks = decodeSocialLinks(extContent.socialLinks);
+      var paymentUris = parsePaymentUriEntries(extContent.paymentUris);
+      var donations = await decodeDonations(paymentUris, extContent, baseContent);
+      var profileUrl = "https://yap.pr/user/?id=" + encodeURIComponent(id);
+      var links = [], seen = {};
+      function addLink(label, url, icon) {
+        if (!url || seen[url] || links.length >= 12) return;
+        seen[url] = true; links.push({ label: label, url: url, icon: icon });
+      }
+      addLink("Yappr", profileUrl, "yappr");
+      if (website) addLink("Website", website, "website");
+      for (var i = 0; i < socialLinks.length; i++) {
+        var link = socialLinks[i];
+        var url = socialLinkUrl(link.platform, link.handle);
+        if (!url) continue;
+        addLink(PLATFORM_LABELS[link.platform] || link.platform, url, PLATFORM_ICONS[link.platform] || "link");
+      }
+      return { displayName: displayName, bio: bio, username: earliestUsername(dpnsDocs, id), avatarUrl: avatarUrl, links: links, donations: donations };
+    }
+    function loadSdk() {
+      if (!sdkPromise) {
+        sdkPromise = import(SDK_URL).then(function (mod) {
+          if (!mod || !mod.EvoSDK) throw new Error("EvoSDK missing from the CDN bundle");
+          var sdk = mod.EvoSDK.mainnetTrusted();
+          return sdk.connect().then(function () { return sdk; });
+        }).catch(function (err) { sdkPromise = null; throw err; });
+      }
+      return sdkPromise;
+    }
+    function syncNow() {
+      if (syncing) return;
+      syncing = true;
+      setSyncNote("Syncing with Yappr\\u2026");
+      loadSdk().then(function (sdk) { return fetchLiveProfile(sdk); }).then(function (profile) {
+        syncing = false;
+        var sig = JSON.stringify(profile);
+        if (sig === lastSig) { setSyncNote("Synced live with Yappr"); return; }
+        lastSig = sig;
+        applyLiveProfile(profile);
+      }).catch(function (err) {
+        syncing = false;
+        if (window.console && console.warn) console.warn("Yappr auto-sync:", err);
+        setSyncNote("Showing saved snapshot \\u00b7 live sync unavailable");
+      });
+    }
+    syncNow();
+    setInterval(function () { if (!document.hidden) syncNow(); }, 30000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) syncNow(); });
+  })();`;
+
+  var VAR_MAP = [
+    ["--bg","bg"],["--glow","glow"],["--ink","ink"],["--muted","muted"],["--bio","bio"],
+    ["--card","card"],["--hover","hover"],["--line","line"],["--line-hover","lineHover"],
+    ["--avatar-line","avatarLine"],["--avatar-shadow","avatarShadow"],["--icon-bg","iconBg"],
+    ["--icon","icon"],["--footer","footer"],["--footer-link","footerLink"],["--overlay","overlay"],
+    ["--modal-line","modalLine"],["--modal-shadow","modalShadow"],["--addr","addr"],
+    ["--hint","hint"],["--close-hover","closeHover"],["--qr","qr"]
+  ];
+  function varDecls(vars) {
+    return VAR_MAP.map(function (p) { return p[0] + ":" + vars[p[1]] + ";"; }).join("");
+  }
+  function pageCss(themeKey) {
+    var base = themeKey === "daylight" ? THEMES.daylight : THEMES.midnight;
+    var css = ":root{color-scheme:" + base.scheme + ";" + varDecls(base.vars) + "}\n";
+    if (themeKey === "auto") {
+      css += "@media (prefers-color-scheme: light){:root{color-scheme:light;" + varDecls(THEMES.daylight.vars) + "}}\n";
+    }
+    css += `*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:var(--bg);
+  background-image:radial-gradient(900px 480px at 50% -120px, var(--glow) 0%, rgba(10,12,18,0) 65%);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+}
+.wrap{width:100%;max-width:460px;padding:52px 20px 36px;text-align:center}
+.avatar{width:128px;height:128px;border-radius:50%;object-fit:cover;border:3px solid var(--avatar-line);box-shadow:0 10px 34px var(--avatar-shadow);background:var(--card)}
+.avatar-fallback{display:grid;place-items:center;font-size:2.6rem;font-weight:700;letter-spacing:1px;color:var(--icon)}
+h1{font-size:1.5rem;letter-spacing:.2px;margin:18px 0 6px}
+.handle{color:var(--muted);font-size:.85rem;margin:0 0 12px}
+.bio{color:var(--bio);font-size:.95rem;line-height:1.55;margin:0 auto 26px;max-width:360px}
+.donate-row{display:flex;gap:12px;margin:0 auto 26px;max-width:360px}
+button.donate{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+button.donate:hover,button.donate:focus-visible{background:var(--hover);border-color:var(--line-hover);outline:none}
+button.donate svg{width:22px;height:22px;flex:none}
+.links{display:flex;flex-direction:column;gap:12px}
+a.link{display:flex;align-items:center;gap:14px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:1rem;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+a.link:hover,a.link:focus-visible{background:var(--hover);border-color:var(--line-hover);transform:translateY(-1px);outline:none}
+a.link:active{transform:translateY(0)}
+.ico{flex:none;width:44px;height:44px;border-radius:10px;background:var(--icon-bg);color:var(--icon);display:grid;place-items:center;overflow:hidden}
+.ico svg{width:22px;height:22px;fill:currentColor;opacity:.9}
+a.link span.label{flex:1;text-align:left}
+a.link .arrow{flex:none;width:16px;height:16px;opacity:.45}
+.modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;background:var(--overlay)}
+.modal.open{display:flex}
+.modal-card{background:var(--card);border:1px solid var(--modal-line);border-radius:18px;padding:26px 24px 22px;max-width:340px;width:100%;box-shadow:0 20px 60px var(--modal-shadow)}
+.modal-card h2{margin:0 0 16px;font-size:1.05rem}
+.qr-box{background:var(--qr);border-radius:12px;padding:12px;display:inline-block;line-height:0}
+.qr-box svg{width:220px;height:220px}
+.addr{margin:16px 0 4px;font-size:.78rem;line-height:1.45;color:var(--addr);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer}
+.copy-hint{margin:0 0 16px;font-size:.72rem;color:var(--hint);min-height:1em}
+.modal-close{display:block;width:100%;padding:10px;background:var(--icon-bg);border:1px solid var(--modal-line);border-radius:10px;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.modal-close:hover,.modal-close:focus-visible{background:var(--close-hover);outline:none}
+footer{margin-top:32px;color:var(--footer);font-size:.78rem;line-height:1.5}
+footer a{color:var(--footer-link);text-decoration:none}
+footer a:hover{text-decoration:underline}`;
+    return css;
+  }
+
+  function buildSite(s) {
+    var themeKey = (s.theme === "daylight" || s.theme === "auto") ? s.theme : "midnight";
+    var name = trim(s.name) || "Your Name";
+    var handle = normHandle(s.handle);
+    var bio = trim(s.bio) || sampleState().bio;
+    var bioHtml = esc(bio).replace(/\r?\n/g, "<br>");
+    var avatarUrl = cleanAvatarUrl(s.avatar);
+    var pageTitle = trim(s.title) || (name + " · Links");
+    var description = trim(s.description) || bio.replace(/\s+/g, " ").slice(0, 160);
+    var shieldAddr = trim(s.shielded);
+    var transparentAddr = trim(s.transparent);
+    var hasDonate = !!(shieldAddr || transparentAddr);
+    var syncEnabled = !!(s.yapprSync && validIdentityId(s.yapprId));
+    var links = (s.links || []).map(function (l) {
+      return { label: trim(l.label), url: cleanUrl(l.url), icon: (l.icon && ICONS[l.icon]) ? l.icon : "link" };
+    }).filter(function (l) { return l.url; });
+    var favLetter = initials(name);
+    var out = [];
+
+    out.push("<!doctype html>");
+    out.push('<html lang="en">');
+    out.push("<head>");
+    out.push('<meta charset="utf-8" />');
+    out.push('<meta name="viewport" content="width=device-width, initial-scale=1" />');
+    out.push("<title>" + esc(pageTitle) + "</title>");
+    out.push('<meta name="description" content="' + escAttr(description) + '" />');
+    out.push('<meta property="og:title" content="' + escAttr(pageTitle) + '" />');
+    out.push('<meta property="og:description" content="' + escAttr(description) + '" />');
+    if (/^https?:\/\//i.test(avatarUrl)) {
+      out.push('<meta property="og:image" content="' + escAttr(avatarUrl) + '" />');
+    }
+    out.push('<link rel="icon" href="' + escAttr(faviconUri(favLetter)) + '" />');
+    out.push("<style>");
+    out.push(pageCss(themeKey));
+    out.push("</style>");
+    out.push("</head>");
+    out.push("<body>");
+    out.push('<main class="wrap">');
+
+    if (avatarUrl) {
+      out.push('  <img class="avatar" id="liveAvatar" src="' + escAttr(avatarUrl) + '" alt="' + escAttr(name) + ' profile picture" width="128" height="128" />');
+    } else {
+      out.push('  <div class="avatar avatar-fallback" id="liveAvatar" role="img" aria-label="' + escAttr(name) + ' profile emblem"><span>' + esc(favLetter) + "</span></div>");
+    }
+
+    out.push('  <h1 id="liveName">' + esc(name) + "</h1>");
+    out.push('  <p class="handle" id="liveHandle">' + esc(handle) + "</p>");
+    out.push('  <p class="bio" id="liveBio">' + bioHtml + "</p>");
+
+    out.push('  <div class="donate-row" id="liveDonate"' + (hasDonate ? "" : " hidden") + ">");
+    if (shieldAddr) {
+      out.push('    <button class="donate" type="button" data-kind="shielded" aria-haspopup="dialog">');
+      out.push('      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 4.2 4.9v6.4c0 5.1 3.3 8.9 7.8 11.2 4.5-2.3 7.8-6.1 7.8-11.2V4.9L12 1.8Z" fill="var(--icon)"/></svg>');
+      out.push("      <span>Shielded</span>");
+      out.push("    </button>");
+    }
+    if (transparentAddr) {
+      out.push('    <button class="donate" type="button" data-kind="transparent" aria-haspopup="dialog">');
+      out.push('      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="var(--icon)"/></svg>');
+      out.push("      <span>Transparent</span>");
+      out.push("    </button>");
+    }
+    out.push("  </div>");
+
+    out.push('  <nav class="links" id="liveLinks" aria-label="Links"' + (links.length ? "" : " hidden") + ">");
+    links.forEach(function (l) {
+      var label = l.label || l.url.replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+      out.push('    <a class="link" href="' + escAttr(l.url) + '" target="_blank" rel="noopener">');
+      out.push('      <span class="ico">');
+      out.push('        <svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[l.icon] + "</svg>");
+      out.push("      </span>");
+      out.push('      <span class="label">' + esc(label) + "</span>");
+      out.push('      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      out.push("    </a>");
+    });
+    out.push("  </nav>");
+
+    out.push("  <footer>");
+    out.push('    <a href="https://dash.site" target="_blank" rel="noopener">Published on Dash Platform</a>' + (syncEnabled ? ' · <span id="liveSyncNote">Yappr auto-sync</span>' : ""));
+    out.push("  </footer>");
+    out.push("</main>");
+
+    if (hasDonate || syncEnabled) {
+      out.push("");
+      out.push('<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">');
+      out.push('  <div class="modal-card">');
+      out.push('    <h2 id="qrTitle"></h2>');
+      out.push('    <div class="qr-box" id="qrBox"></div>');
+      out.push('    <p class="addr" id="qrAddr" title="Click to copy"></p>');
+      out.push('    <p class="copy-hint" id="qrHint">Click the address to copy</p>');
+      out.push('    <button class="modal-close" type="button" id="qrClose">Close</button>');
+      out.push("  </div>");
+      out.push("</div>");
+    }
+    if (hasDonate || syncEnabled) {
+      out.push("");
+      out.push("<script>");
+      out.push("(function () {");
+      out.push('  "use strict";');
+      if (syncEnabled) {
+        var liveConfig = {
+          id: s.yapprId,
+          snapshot: {
+            name: name,
+            handle: handle,
+            bio: bio,
+            avatarUrl: avatarUrl,
+            donations: { shielded: shieldAddr, transparent: transparentAddr },
+            links: links
+          },
+          customTitle: !!trim(s.title),
+          customDescription: !!trim(s.description)
+        };
+        out.push("  var LIVE = " + jsonForScript(liveConfig) + ";");
+        out.push("  var ICON_SVG = " + jsonForScript(ICONS) + ";");
+        out.push("  var ADDRESSES = {};");
+        out.push('  if (LIVE.snapshot.donations.shielded) ADDRESSES.shielded = { title: "Shielded Dash donation", addr: LIVE.snapshot.donations.shielded };');
+        out.push('  if (LIVE.snapshot.donations.transparent) ADDRESSES.transparent = { title: "Transparent Dash donation", addr: LIVE.snapshot.donations.transparent };');
+        out.push(QR_JS);
+        out.push(LIVE_SYNC_JS);
+      } else {
+        out.push("  var ADDRESSES = {");
+        var entries = [];
+        if (shieldAddr) entries.push('    shielded: { title: "Shielded Dash donation", addr: ' + JSON.stringify(shieldAddr) + " }");
+        if (transparentAddr) entries.push('    transparent: { title: "Transparent Dash donation", addr: ' + JSON.stringify(transparentAddr) + " }");
+        out.push(entries.join(",\n"));
+        out.push("  };");
+        out.push(QR_JS);
+      }
+      out.push("})();");
+      out.push("<\/script>");
+    }
+    out.push("</body>");
+    out.push("</html>");
+    return out.join("\n");
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  function saveDraft() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== "object") return null;
+      var base = sampleState();
+      var links = Array.isArray(d.links)
+        ? d.links.slice(0, MAX_LINKS).map(function (l) {
+            return {
+              label: typeof l.label === "string" ? l.label : "",
+              url: typeof l.url === "string" ? l.url : "",
+              icon: typeof l.icon === "string" && ICONS[l.icon] ? l.icon : "link"
+            };
+          })
+        : base.links;
+      return {
+        name: typeof d.name === "string" ? d.name : base.name,
+        handle: typeof d.handle === "string" ? d.handle : base.handle,
+        bio: typeof d.bio === "string" ? d.bio : base.bio,
+        avatar: typeof d.avatar === "string" ? d.avatar : base.avatar,
+        dpns: typeof d.dpns === "string" ? d.dpns : base.dpns,
+        links: links,
+        shielded: typeof d.shielded === "string" ? d.shielded : base.shielded,
+        transparent: typeof d.transparent === "string" ? d.transparent : base.transparent,
+        yapprInput: typeof d.yapprInput === "string" ? d.yapprInput : base.yapprInput,
+        yapprId: typeof d.yapprId === "string" ? d.yapprId : base.yapprId,
+        yapprSync: d.yapprSync === true,
+        theme: (d.theme === "daylight" || d.theme === "auto") ? d.theme : "midnight",
+        title: typeof d.title === "string" ? d.title : base.title,
+        description: typeof d.description === "string" ? d.description : base.description
+      };
+    } catch (e) { return null; }
+  }
+
+  function syncFields() {
+    document.querySelectorAll("[data-field]").forEach(function (el) {
+      var f = el.getAttribute("data-field");
+      if (f === "theme") el.value = state.theme;
+      else el.value = state[f] == null ? "" : state[f];
+    });
+    $("f-yappr").value = state.yapprInput || "";
+    updateModeUI();
+  }
+
+  function updateModeUI() {
+    var sync = !!state.yapprSync;
+    $("modeSync").checked = sync;
+    $("modeFetch").checked = !sync;
+    $("modeFetchLabel").classList.toggle("selected", !sync);
+    $("modeSyncLabel").classList.toggle("selected", sync);
+    if (!fetchingProfile) {
+      $("fetchYappr").textContent = sync ? "Fetch & enable auto-sync" : "Fetch profile";
+    }
+  }
+
+  function onModeChange() {
+    var sync = $("modeSync").checked;
+    var raw = trim($("f-yappr").value);
+    var wasSync = !!state.yapprSync;
+    state.yapprSync = sync;
+    if (sync) {
+      if (validIdentityId(state.yapprId) && raw && raw === trim(state.yapprInput)) {
+        saveDraft();
+        schedulePreview();
+        syncLastSig = null;
+        startSyncWatch(true);
+        setYapprNote("Auto-sync enabled for " + (trim(state.name) || "this profile") + ". Preview and generated page follow live Yappr changes; theme, title and description stay as chosen.", "success");
+      } else {
+        state.yapprId = "";
+        syncLastSig = null;
+        stopSyncWatch();
+        saveDraft();
+        schedulePreview();
+        setYapprNote("Auto-sync selected. Paste a Yappr profile link and click “Fetch & enable auto-sync” to load the snapshot and turn sync on.", "");
+      }
+    } else {
+      stopSyncWatch();
+      if (wasSync) setYapprNote("Fetch-once mode selected: later Yappr changes need a new fetch and republish.", "");
+      saveDraft();
+      schedulePreview();
+    }
+    updateModeUI();
+  }
+
+  function bindFields() {
+    document.querySelectorAll("[data-field]").forEach(function (el) {
+      function onEdit() {
+        state[el.getAttribute("data-field")] = el.value;
+        saveDraft();
+        schedulePreview();
+      }
+      el.addEventListener("input", onEdit);
+      if (el.tagName === "SELECT") el.addEventListener("change", onEdit);
+    });
+  }
+
+  function renderLinks() {
+    var box = $("linkRows");
+    box.innerHTML = "";
+    state.links.forEach(function (l, i) {
+      var row = document.createElement("div");
+      row.className = "link-row";
+
+      var labelInput = document.createElement("input");
+      labelInput.type = "text";
+      labelInput.value = l.label || "";
+      labelInput.placeholder = "Label";
+      labelInput.setAttribute("aria-label", "Link label " + (i + 1));
+      labelInput.addEventListener("input", function () {
+        state.links[i].label = labelInput.value;
+        saveDraft();
+        schedulePreview();
+      });
+
+      var urlInput = document.createElement("input");
+      urlInput.type = "text";
+      urlInput.value = l.url || "";
+      urlInput.placeholder = "https://…";
+      urlInput.autocapitalize = "none";
+      urlInput.spellcheck = false;
+      urlInput.setAttribute("aria-label", "Link URL " + (i + 1));
+      urlInput.addEventListener("input", function () {
+        state.links[i].url = urlInput.value;
+        saveDraft();
+        schedulePreview();
+      });
+
+      var iconSelect = document.createElement("select");
+      iconSelect.setAttribute("aria-label", "Link icon " + (i + 1));
+      ICON_OPTIONS.forEach(function (opt) {
+        var o = document.createElement("option");
+        o.value = opt[0];
+        o.textContent = opt[1];
+        if ((l.icon || "link") === opt[0]) o.selected = true;
+        iconSelect.appendChild(o);
+      });
+      if (!ICONS[l.icon]) iconSelect.value = "link";
+      iconSelect.addEventListener("change", function () {
+        state.links[i].icon = iconSelect.value;
+        saveDraft();
+        schedulePreview();
+      });
+
+      var removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "iconbtn";
+      removeBtn.textContent = "×";
+      removeBtn.setAttribute("aria-label", "Remove link " + (i + 1));
+      removeBtn.title = "Remove this link";
+      removeBtn.addEventListener("click", function () {
+        state.links.splice(i, 1);
+        saveDraft();
+        renderLinks();
+        schedulePreview();
+      });
+
+      row.appendChild(labelInput);
+      row.appendChild(urlInput);
+      row.appendChild(iconSelect);
+      row.appendChild(removeBtn);
+      box.appendChild(row);
+    });
+
+    var addBtn = $("addLink");
+    var hint = $("linkLimitHint");
+    if (state.links.length >= MAX_LINKS) {
+      addBtn.disabled = true;
+      hint.textContent = "Limit reached (" + MAX_LINKS + " links). Remove one to add another.";
+    } else {
+      addBtn.disabled = false;
+      hint.textContent = state.links.length === 0
+        ? "No links yet — add at least one so visitors have somewhere to tap."
+        : (state.links.length + " of " + MAX_LINKS + " links. Empty rows are skipped in the finished page.");
+    }
+  }
+
+  function refreshPreview() {
+    var html = buildSite(state);
+    $("preview").srcdoc = html;
+    var bytes = new Blob([html]).size;
+    var kb = Math.max(1, Math.round(bytes / 1024));
+    $("sizeLine").textContent = "index.html · " + kb + " KB · one self-contained file";
+    dpUpdateTargetHint(dpChosen ? dpChosen.label : "");
+    dpUpdateCost();
+  }
+
+  function dpUpdateTargetHint(label) {
+    var d = label ? String(label).toLowerCase() : trim(state.dpns).toLowerCase();
+    $("targetHint").textContent = d
+      ? "Once published, your site will live at https://" + d + ".dash.site/"
+      : "Set a .dash name in step 1, or pick an owned name in the direct publish panel below.";
+  }
+
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(refreshPreview, 180);
+  }
+
+  function go(n) {
+    step = Math.max(0, Math.min(3, n));
+    document.querySelectorAll(".step").forEach(function (el) {
+      el.hidden = Number(el.getAttribute("data-step")) !== step;
+    });
+    document.querySelectorAll(".stepbtn").forEach(function (b) {
+      var s = Number(b.getAttribute("data-step"));
+      b.classList.toggle("active", s === step);
+      b.classList.toggle("done", s < step);
+      if (s === step) b.setAttribute("aria-current", "step");
+      else b.removeAttribute("aria-current");
+    });
+    $("progressFill").style.width = ((step + 1) / 4 * 100) + "%";
+  }
+
+  function downloadHtml() {
+    var html = buildSite(state);
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "index.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    $("status").textContent = "Downloaded index.html. Keep it as a backup, or publish it directly above with DashPay.";
+  }
+
+  function copyHtml() {
+    var html = buildSite(state);
+    var status = $("status");
+    function ok() { status.textContent = "Copied the full index.html to your clipboard."; }
+    function fail() { status.textContent = "Clipboard was blocked here — use Download index.html instead."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(html).then(ok, fail);
+    } else {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = html;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var copied = document.execCommand("copy");
+        ta.remove();
+        if (copied) ok(); else fail();
+      } catch (e) { fail(); }
+    }
+  }
+
+  function resetAll() {
+    state = sampleState();
+    syncLastSig = null;
+    stopSyncWatch();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    syncFields();
+    renderLinks();
+    refreshPreview();
+    $("status").textContent = "Reset to the sample site.";
+    setYapprNote("", "");
+  }
+
+  // ---- Yappr profile import ----
+  function setYapprNote(text, kind) {
+    var el = $("yapprStatus");
+    el.textContent = text || "";
+    el.className = "status" + (kind === "loading" || kind === "error" ? " " + kind : "");
+  }
+
+  function applyFetchedProfile(p, opts) {
+    if (!p || typeof p !== "object") return;
+    opts = opts || {};
+    var filled = [];
+    if (typeof p.displayName === "string" && trim(p.displayName)) {
+      state.name = trim(p.displayName);
+      filled.push("name");
+    }
+    if (typeof p.username === "string" && trim(p.username)) {
+      var u = trim(p.username).replace(/^@/, "");
+      if (u) {
+        state.handle = "@" + u;
+        state.dpns = u.toLowerCase();
+        filled.push("handle");
+        filled.push(".dash name");
+      }
+    }
+    if (typeof p.bio === "string" && trim(p.bio)) {
+      state.bio = trim(p.bio);
+      filled.push("bio");
+    }
+    if (typeof p.avatarUrl === "string" && trim(p.avatarUrl)) {
+      state.avatar = trim(p.avatarUrl);
+      filled.push("avatar");
+    }
+    if (p.donations && typeof p.donations === "object") {
+      var shield = typeof p.donations.shielded === "string" ? trim(p.donations.shielded) : "";
+      var transparent = typeof p.donations.transparent === "string" ? trim(p.donations.transparent) : "";
+      if (opts.exactDonations) {
+        // Auto-sync follows the live profile exactly, including removed tip addresses.
+        state.shielded = shield;
+        state.transparent = transparent;
+        if (shield) filled.push("shielded address");
+        if (transparent) filled.push("transparent address");
+      } else {
+        if (shield) {
+          state.shielded = shield;
+          filled.push("shielded address");
+        }
+        if (transparent) {
+          state.transparent = transparent;
+          filled.push("transparent address");
+        }
+      }
+    }
+    if (Array.isArray(p.links)) {
+      state.links = p.links.slice(0, MAX_LINKS).map(function (l) {
+        return {
+          label: typeof l.label === "string" ? l.label : "",
+          url: typeof l.url === "string" ? l.url : "",
+          icon: typeof l.icon === "string" && ICONS[l.icon] ? l.icon : "link"
+        };
+      });
+      filled.push("links");
+    }
+
+    syncFields();
+    renderLinks();
+    saveDraft();
+    schedulePreview();
+
+    if (opts.silent) {
+      setYapprNote("Auto-sync refreshed " + (trim(p.displayName) || "profile") + " from Yappr; the preview and generated page now match the live profile. Theme, title and description overrides stay as chosen.", "success");
+      return;
+    }
+    var id = typeof p.id === "string" ? p.id : "";
+    var shortId = id ? id.slice(0, 6) + "…" + id.slice(-6) : "";
+    var msg = "Fetched " + (trim(p.displayName) || "profile") + " from Yappr" + (shortId ? " (" + shortId + ")" : "") + "; filled " + (filled.length ? filled.join(", ") : "no profile fields (profile values were empty)") + ".";
+    if (Array.isArray(p.links) && p.links.length) {
+      msg += " Links: " + p.links.length + " (Yappr profile" + (p.links.length > 1 ? " plus published website/social" : "") + ").";
+    } else if (Array.isArray(p.links)) {
+      msg += " No links found in the profile.";
+    }
+    if (p.extensionFound === false) {
+      msg += " No Yappr extension document is published yet, so website/social links and tip URIs are absent. Donations: " + (p.donationSource === "DashPay profile addresses" ? "decoded from the DashPay profile." : "none found.");
+    } else if (typeof p.donationSource === "string" && p.donationSource !== "none") {
+      msg += " Donations from " + p.donationSource + ".";
+    }
+    if (p.primaryUsername && p.username && p.primaryUsername !== p.username) {
+      msg += " DPNS has " + (Array.isArray(p.usernames) ? p.usernames.length : "several") + " names; Yappr's primary is @" + p.primaryUsername + ", the wizard filled the earliest registered @" + p.username + " (handle is editable).";
+    }
+    setYapprNote(msg, "success");
+  }
+
+  var fetchingProfile = false;
+  var syncTimer = 0;
+  var syncPollBusy = false;
+  var dpProfileFallbackMode = false;
+  var syncLastSig = null;
+
+  function syncSignature(p) {
+    if (!p || typeof p !== "object") return "";
+    return JSON.stringify({
+      displayName: typeof p.displayName === "string" ? p.displayName : "",
+      username: typeof p.username === "string" ? p.username : "",
+      bio: typeof p.bio === "string" ? p.bio : "",
+      avatarUrl: typeof p.avatarUrl === "string" ? p.avatarUrl : "",
+      donations: p.donations && typeof p.donations === "object" ? p.donations : {},
+      links: Array.isArray(p.links) ? p.links : []
+    });
+  }
+
+  function stopSyncWatch() {
+    if (syncTimer) {
+      clearInterval(syncTimer);
+      syncTimer = 0;
+    }
+  }
+
+  function dpProfileFetch(rawInput) {
+    function fromStaticClient() {
+      dpProfileFallbackMode = true;
+      return dpLoadClient().then(function (mod) {
+        if (typeof mod.fetchProfile !== "function") {
+          throw new Error("The publishing tools do not include the profile reader.");
+        }
+        return mod.fetchProfile(rawInput);
+      });
+    }
+    if (dpProfileFallbackMode) return fromStaticClient();
+    var endpoint = new URL("api/yappr/profile", window.location.href);
+    endpoint.searchParams.set("input", rawInput);
+    return fetch(endpoint.toString()).then(function (res) {
+      return res.text().then(function (text) {
+        var body = null;
+        try { body = JSON.parse(text); } catch (e) {}
+        if (body && body.error) throw new Error(body.error);
+        if (res.ok && body) return body;
+        return fromStaticClient();
+      });
+    }, function () {
+      return fromStaticClient();
+    });
+  }
+
+  function pollYapprSync() {
+    if (syncPollBusy || fetchingProfile || !state.yapprSync || !validIdentityId(state.yapprId)) return;
+    if (!/^https?:$/i.test(window.location.protocol)) return;
+    var targetId = state.yapprId;
+    syncPollBusy = true;
+    dpProfileFetch(targetId).then(function (profile) {
+      syncPollBusy = false;
+      if (!state.yapprSync || state.yapprId !== targetId) return;
+      var sig = syncSignature(profile);
+      if (sig === syncLastSig) return;
+      syncLastSig = sig;
+      applyFetchedProfile(profile, { exactDonations: true, silent: true });
+    }).catch(function (err) {
+      syncPollBusy = false;
+      if (!state.yapprSync || state.yapprId !== targetId) return;
+      if ($("yapprStatus").className.indexOf("loading") < 0) {
+        var msg = err && err.message ? err.message : String(err);
+        setYapprNote("Auto-sync preview refresh failed (the saved snapshot stays in the generated page): " + msg, "error");
+      }
+    });
+  }
+
+  function startSyncWatch(immediate) {
+    stopSyncWatch();
+    if (!state.yapprSync || !validIdentityId(state.yapprId)) return;
+    if (!/^https?:$/i.test(window.location.protocol)) return;
+    if (immediate) pollYapprSync();
+    syncTimer = setInterval(function () {
+      if (!document.hidden) pollYapprSync();
+    }, 30000);
+  }
+
+  function fetchFromYappr() {
+    var inputEl = $("f-yappr");
+    var btn = $("fetchYappr");
+    var raw = trim(inputEl.value);
+    if (fetchingProfile) return;
+    if (!raw) {
+      setYapprNote("Paste a Yappr profile link first — for example https://yap.pr/user/?id=…", "error");
+      inputEl.focus();
+      return;
+    }
+    if (!/^https?:$/i.test(window.location.protocol)) {
+      setYapprNote("Open the wizard over http:// or https:// so it can read the profile.", "error");
+      return;
+    }
+    if (raw !== trim(state.yapprInput)) {
+      state.yapprId = "";
+      syncLastSig = null;
+      saveDraft();
+    }
+    stopSyncWatch();
+    fetchingProfile = true;
+    btn.disabled = true;
+    btn.textContent = state.yapprSync ? "Enabling…" : "Fetching…";
+    setYapprNote("Reading the public profile from Dash Platform mainnet…", "loading");
+    dpProfileFetch(raw).then(function (profile) {
+      fetchingProfile = false;
+      btn.disabled = false;
+      state.yapprInput = raw;
+      state.yapprId = typeof profile.id === "string" ? profile.id : "";
+      applyFetchedProfile(profile, { exactDonations: !!state.yapprSync });
+      syncLastSig = syncSignature(profile);
+      if (state.yapprSync && validIdentityId(state.yapprId)) {
+        setYapprNote($("yapprStatus").textContent + " Auto-sync enabled: the published page reads your live Yappr profile from Dash Platform, so future Yappr changes appear without republishing. Theme, title and description stay as chosen.", "success");
+        startSyncWatch(false);
+      } else {
+        stopSyncWatch();
+        if (state.yapprSync) {
+          setYapprNote($("yapprStatus").textContent + " Auto-sync could not start because the profile response did not include a valid identity ID.", "error");
+        }
+      }
+      updateModeUI();
+    }).catch(function (err) {
+      fetchingProfile = false;
+      btn.disabled = false;
+      updateModeUI();
+      var msg = err && err.message ? err.message : String(err);
+      if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) {
+        msg = "Could not reach the profile reader — check your connection and try again.";
+      }
+      setYapprNote("Could not fetch profile: " + msg, "error");
+      if (state.yapprSync && validIdentityId(state.yapprId)) startSyncWatch(false);
+    });
+  }
+
+  // ---- Direct publishing to Dash.Site (same login choices as dash.site/new) ----
+  var dpClient = null;
+  var dpClientPromise = null;
+  var dpConfig = null;
+  var dpWriter = null;
+  var dpNames = [];
+  var dpChosen = null;
+  var dpFees = null;
+  var dpFeesPromise = null;
+  var dpAttempt = 0;
+  var dpWalletAbort = null;
+  var dpBusyKey = false;
+  var dpPublishing = false;
+  var dpIdleTimer = 0;
+  var dpCostSerial = 0;
+  var dpClientRun = "r" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+
+  function dpLog(event, detail) {
+    if (!/^https?:$/i.test(window.location.protocol)) return;
+    if (/github\.io$/i.test(window.location.hostname)) return;
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      var item = Object.assign({
+        run: dpClientRun,
+        event: event,
+        clientTime: new Date().toISOString(),
+        nav: nav && nav.type ? nav.type : "",
+        hidden: document.hidden,
+        visibility: document.visibilityState,
+      }, detail || {});
+      fetch("/api/client-log", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(item),
+        keepalive: true,
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  dpLog("page-load", { protocol: window.location.protocol, host: window.location.host, directPanel: !!$("dpPanel") });
+  window.addEventListener("error", function (event) {
+    dpLog("page-error", { message: event.message || "", source: event.filename || "", line: event.lineno || 0 });
   });
+  window.addEventListener("unhandledrejection", function (event) {
+    var reason = event.reason;
+    dpLog("page-rejection", {
+      name: reason && reason.name ? reason.name : "",
+      message: String(reason && reason.message ? reason.message : reason),
+    });
+  });
+
+  function dpMessage(err) {
+    return String(err && err.message ? err.message : err);
+  }
+
+  function dpLoadClient() {
+    if (!dpClientPromise) {
+      dpClientPromise = import(new URL("assets/dash-sites-publish.js", window.location.href).href).then(function (mod) {
+        dpClient = mod;
+        return mod;
+      }, function (err) {
+        dpClientPromise = null;
+        throw new Error("Could not load the publishing tools: " + dpMessage(err) + " Check your connection and reload the page.");
+      });
+    }
+    return dpClientPromise;
+  }
+
+  function dpExpiring(key) {
+    var limits = key.keyLimits || {};
+    var margin = 5 * 60 * 1000;
+    return limits.expiresAt !== undefined && limits.expiresAt <= Date.now() + margin;
+  }
+
+  function dpBytesToHex(bytes) {
+    var out = "";
+    for (var i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, "0");
+    return out;
+  }
+
+  function dpHexToBytes(hex) {
+    var out = new Uint8Array(hex.length / 2);
+    for (var i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    return out;
+  }
+
+  // Same localStorage key as dash.site/new: approving a new request on this browser disables the previous key.
+  function dpConnectionId() {
+    var name = "dash-sites.connection.mainnet";
+    var saved = "";
+    try { saved = localStorage.getItem(name) || ""; } catch (e) {}
+    if (/^[0-9a-f]{32}$/.test(saved)) return dpHexToBytes(saved);
+    var fresh = crypto.getRandomValues(new Uint8Array(16));
+    try { localStorage.setItem(name, dpBytesToHex(fresh)); } catch (e) {}
+    return fresh;
+  }
+
+  var DP_WALLET_PENDING_KEY = "dash-sites.wallet.pending.mainnet";
+
+  function dpStorePending(pending) {
+    try {
+      var request = pending.request;
+      var saved = {
+        version: 1,
+        requestHash: dpBytesToHex(pending.requestHash),
+        appEphemeralPriv: dpBytesToHex(pending.appEphemeralPriv),
+        uri: pending.uri,
+        createdAt: pending.createdAt,
+        expiresAt: pending.expiresAt,
+        chainTimeAtCreation: pending.chainTimeAtCreation,
+        request: {
+          appEphemeralPubKey: dpBytesToHex(request.appEphemeralPubKey),
+          appId: dpBytesToHex(request.appId),
+          label: request.label,
+          authBindings: request.authBindings.map(function (binding) {
+            return {
+              kind: binding.kind,
+              id: dpBytesToHex(binding.id),
+              securityLevel: binding.securityLevel,
+              totalBudget: String(binding.totalBudget),
+              expiresAt: Number(binding.expiresAt),
+            };
+          }),
+          encBindings: [],
+          createdAt: Number(request.createdAt),
+          connectionId: request.connectionId ? dpBytesToHex(request.connectionId) : "",
+        },
+      };
+      sessionStorage.setItem(DP_WALLET_PENDING_KEY, JSON.stringify(saved));
+    } catch (err) {
+      dpLog("wallet-persist-error", { message: dpMessage(err) });
+    }
+  }
+
+  function dpReadPending() {
+    try {
+      var text = sessionStorage.getItem(DP_WALLET_PENDING_KEY);
+      if (!text) return null;
+      var saved = JSON.parse(text);
+      if (!saved || saved.version !== 1 || typeof saved.requestHash !== "string") {
+        sessionStorage.removeItem(DP_WALLET_PENDING_KEY);
+        return null;
+      }
+      return saved;
+    } catch (err) {
+      dpLog("wallet-read-error", { message: dpMessage(err) });
+      try { sessionStorage.removeItem(DP_WALLET_PENDING_KEY); } catch (e) {}
+      return null;
+    }
+  }
+
+  function dpClearPending() {
+    try { sessionStorage.removeItem(DP_WALLET_PENDING_KEY); } catch (e) {}
+  }
+
+  function dpRestorePending(saved) {
+    try {
+      if (!saved || typeof saved.appEphemeralPriv !== "string" || typeof saved.requestHash !== "string" ||
+          typeof saved.uri !== "string" || !saved.request) return null;
+      var expiresAt = Number(saved.expiresAt);
+      if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return null;
+      var request = saved.request;
+      var hash = dpHexToBytes(saved.requestHash);
+      var priv = dpHexToBytes(saved.appEphemeralPriv);
+      var pub = dpHexToBytes(request.appEphemeralPubKey);
+      var appId = dpHexToBytes(request.appId);
+      if (hash.length !== 20 || priv.length !== 32 || pub.length !== 33 || appId.length !== 32) return null;
+      return {
+        request: {
+          appEphemeralPubKey: pub,
+          appId: appId,
+          label: String(request.label || ""),
+          authBindings: (request.authBindings || []).map(function (binding) {
+            return {
+              kind: binding.kind,
+              id: dpHexToBytes(binding.id),
+              securityLevel: binding.securityLevel,
+              totalBudget: BigInt(binding.totalBudget),
+              expiresAt: Number(binding.expiresAt),
+            };
+          }),
+          encBindings: [],
+          createdAt: Number(request.createdAt),
+          connectionId: request.connectionId ? dpHexToBytes(request.connectionId) : undefined,
+        },
+        uri: saved.uri,
+        requestHash: hash,
+        createdAt: Number(saved.createdAt),
+        expiresAt: expiresAt,
+        chainTimeAtCreation: Number(saved.chainTimeAtCreation),
+        appEphemeralPriv: priv,
+      };
+    } catch (err) {
+      dpLog("wallet-restore-error", { message: dpMessage(err) });
+      return null;
+    }
+  }
+
+  function dpTimed(promise, ms, label) {
+    var timer = 0;
+    var timeout = new Promise(function (resolve, reject) {
+      timer = setTimeout(function () { reject(new Error(label + " timed out after " + ms + " ms")); }, ms);
+    });
+    return Promise.race([promise, timeout]).finally(function () { clearTimeout(timer); });
+  }
+
+  function dpNodeSnapshot(sdk, poll) {
+    return dpTimed(sdk.system.status(), 4000, "status").then(function (status) {
+      var json = typeof status.toJSON === "function" ? status.toJSON() : status;
+      dpLog("wallet-node", {
+        poll: poll || 0,
+        nodeId: json.node && json.node.id ? json.node.id : "",
+        proTxHash: json.node ? json.node.proTxHash : "",
+        latestBlockHeight: json.chain ? String(json.chain.latestBlockHeight) : "",
+        maxPeerBlockHeight: json.chain ? String(json.chain.maxPeerBlockHeight) : "",
+        catchingUp: json.chain ? !!json.chain.isCatchingUp : null,
+        blockTimeMs: json.time ? Number(json.time.block) : 0,
+        epoch: json.time && json.time.epoch !== undefined ? json.time.epoch : null,
+      });
+    }, function (err) {
+      dpLog("wallet-node-error", { poll: poll || 0, message: dpMessage(err) });
+    });
+  }
+
+  function dpTracePort(raw, sdk) {
+    var pollCount = 0;
+    var snapBusy = false;
+    var BASE58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    function snap(poll) {
+      if (snapBusy) return;
+      snapBusy = true;
+      dpNodeSnapshot(sdk, poll).then(function () { snapBusy = false; });
+    }
+    function tracedRead(name, fn) {
+      if (typeof fn !== "function") return fn;
+      return function () {
+        var started = Date.now();
+        return dpTimed(Promise.resolve(fn.apply(raw, arguments)), 15000, name).then(function (result) {
+          dpLog("wallet-read", { method: name, ms: Date.now() - started, outcome: "ok" });
+          return result;
+        }, function (err) {
+          dpLog("wallet-read", { method: name, ms: Date.now() - started, outcome: "error", message: dpMessage(err) });
+          throw err;
+        });
+      };
+    }
+    // DAPI can cache an empty get_documents response under the exact request bytes until the next
+    // Platform block. Vary the first-page query (a tiny startAfter cursor below any real owner ID,
+    // plus a limit between 10 and 99) so every poll is a cache miss and hits Drive directly.
+    // The cursor excludes only near-zero owner IDs, which real identities never have.
+    function tracedListCandidates(fn) {
+      if (typeof fn !== "function") return fn;
+      return function () {
+        var args = Array.prototype.slice.call(arguments);
+        var poll = ++pollCount;
+        var detail = { method: "listCandidates" };
+        if (args[1] === undefined && args[2] === undefined) {
+          var digitIndex = (poll - 1) % BASE58.length;
+          args[2] = new Array(32).fill("1").join("").slice(0, 31) + BASE58[digitIndex];
+          args[3] = 10 + ((poll - 1) % 90);
+          detail.limit = args[3];
+          detail.cursorDigit = BASE58[digitIndex];
+        }
+        detail.poll = poll;
+        var started = Date.now();
+        return dpTimed(Promise.resolve(fn.apply(raw, args)), 12000, "listCandidates").then(function (result) {
+          detail.ms = Date.now() - started;
+          detail.outcome = "ok";
+          detail.rows = Array.isArray(result) ? result.length : -1;
+          dpLog("wallet-poll", detail);
+          if (detail.rows === 0 && (detail.poll === 1 || detail.poll % 30 === 0)) snap(detail.poll);
+          return result;
+        }, function (err) {
+          detail.ms = Date.now() - started;
+          detail.outcome = "error";
+          detail.message = dpMessage(err);
+          dpLog("wallet-poll", detail);
+          if (detail.poll === 1 || detail.poll % 30 === 0) snap(detail.poll);
+          throw err;
+        });
+      };
+    }
+    return {
+      listCandidates: tracedListCandidates(raw.listCandidates),
+      getIdentityFresh: tracedRead("getIdentityFresh", raw.getIdentityFresh),
+      remainingBudgets: tracedRead("remainingBudgets", raw.remainingBudgets),
+      contractKeys: tracedRead("contractKeys", raw.contractKeys),
+      groupInfo: tracedRead("groupInfo", raw.groupInfo),
+      chainClock: raw.chainClock ? raw.chainClock.bind(raw) : undefined,
+    };
+  }
+
+  function dpShowWallet(which) {
+    $("dpWalletStart").hidden = which !== "start";
+    $("dpWalletRequest").hidden = which !== "request";
+    $("dpWalletConfirm").hidden = which !== "confirm";
+    $("dpKeySignin").hidden = which !== "start";
+  }
+
+  function dpDrawCode(uri) {
+    var shape = dpClient.qrShape(uri);
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + shape.size + " " + shape.size);
+    svg.setAttribute("shape-rendering", "crispEdges");
+    var path = document.createElementNS(NS, "path");
+    path.setAttribute("d", shape.path);
+    path.setAttribute("fill", "#000");
+    svg.appendChild(path);
+    $("dpWalletQr").replaceChildren(svg);
+  }
+
+  function dpCancelWallet(keepPending) {
+    dpAttempt += 1;
+    if (dpWalletAbort) {
+      dpWalletAbort.abort();
+      dpWalletAbort = null;
+    }
+    $("dpWalletQr").replaceChildren();
+    $("dpWalletLink").removeAttribute("href");
+    $("dpWalletStatus").textContent = "";
+    $("dpWalletCountdown").textContent = "";
+    $("dpWalletProgress").textContent = "";
+    $("dpWalletError").textContent = "";
+    $("dpWalletBtn").disabled = false;
+    if (!keepPending) dpClearPending();
+    dpShowWallet("start");
+  }
+
+  function dpConfirmed(signal) {
+    return new Promise(function (resolve, reject) {
+      var listening = new AbortController();
+      function settle(finish) {
+        return function () {
+          listening.abort();
+          finish();
+        };
+      }
+      var options = { signal: listening.signal };
+      $("dpWalletContinue").addEventListener("click", settle(function () { resolve(true); }), options);
+      $("dpWalletReject").addEventListener("click", settle(function () { resolve(false); }), options);
+      signal.addEventListener("abort", function () {
+        listening.abort();
+        reject(new DOMException("cancelled", "AbortError"));
+      }, { once: true });
+    });
+  }
+
+  function dpResetIdle() {
+    clearTimeout(dpIdleTimer);
+    dpIdleTimer = 0;
+    if (!dpWriter) return;
+    dpIdleTimer = setTimeout(function () {
+      dpIdleTimer = 0;
+      if (!dpWriter) return;
+      if (dpPublishing || dpBusyKey) {
+        dpResetIdle();
+        return;
+      }
+      dpSignOut("You were signed out after 10 minutes without activity. Your draft is kept.");
+    }, 10 * 60 * 1000);
+  }
+
+  function dpRenderNames() {
+    var box = $("dpNames");
+    box.replaceChildren();
+    dpNames.forEach(function (domain) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "chip";
+      button.setAttribute("role", "radio");
+      button.setAttribute("aria-checked", String(domain.id === (dpChosen && dpChosen.id)));
+      button.textContent = domain.label.toLowerCase() + ".dash";
+      button.addEventListener("click", function () {
+        dpChoose(domain).catch(function (err) { $("dpNameError").textContent = dpMessage(err); });
+      });
+      box.appendChild(button);
+    });
+    var empty = $("dpNamesEmpty");
+    empty.hidden = dpNames.length > 0 || !dpWriter;
+    if (dpNames.length === 0 && dpWriter) {
+      empty.textContent = dpWriter.keyLimits.bound
+        ? "This identity has no names yet. Wallet sign-ins cannot register names; register one in DashPay, then choose it here."
+        : "This identity has no names yet. Register one at dash.site/new, then choose it here.";
+    }
+  }
+
+  function dpRefreshButtons() {
+    var button = $("dpPublishBtn");
+    var label = dpChosen ? dpChosen.label.toLowerCase() + ".dash" : "";
+    button.disabled = !dpWriter || !dpChosen || dpPublishing;
+    button.textContent = dpChosen ? "Publish to " + label : "Publish to Dash.Site";
+    $("dpSignOut").disabled = dpPublishing;
+  }
+
+  function dpEnsureFees() {
+    if (dpFees) return Promise.resolve(dpFees);
+    if (!dpFeesPromise) {
+      dpFeesPromise = dpClient.loadFeeModel(dpConfig).then(function (model) {
+        dpFees = model;
+        return model;
+      }, function (err) {
+        dpFeesPromise = null;
+        throw err;
+      });
+    }
+    return dpFeesPromise;
+  }
+
+  async function dpRefreshBalance() {
+    var current = dpWriter;
+    if (!current) return;
+    try {
+      var values = await Promise.all([
+        current.balance(),
+        current.remainingBudget().catch(function () { return undefined; }),
+      ]);
+      if (current !== dpWriter) return;
+      $("dpBalance").textContent = dpClient.formatDash(values[0]);
+      var remaining = values[1];
+      var expiresAt = (current.keyLimits || {}).expiresAt;
+      var limited = remaining !== undefined && expiresAt !== undefined;
+      $("dpAllowance").hidden = !limited;
+      if (limited) $("dpAllowanceLeft").textContent = dpClient.allowanceText(remaining, expiresAt);
+    } catch (err) {
+      if (current !== dpWriter) return;
+      $("dpBalance").textContent = "unavailable";
+    }
+  }
+
+  async function dpUpdateCost() {
+    var serial = ++dpCostSerial;
+    if (!dpWriter || !dpChosen || !dpClient) {
+      $("dpReady").hidden = true;
+      return;
+    }
+    $("dpReady").hidden = false;
+    var bundle;
+    var kb;
+    try {
+      var html = buildSite(state);
+      bundle = dpClient.packSite([{ path: "/index.html", bytes: new TextEncoder().encode(html), type: "text/html" }]);
+      kb = Math.max(1, Math.round(bundle.stats.storedBytes / 1024));
+    } catch (err) {
+      if (serial === dpCostSerial) $("dpCost").textContent = "Could not build the site: " + dpMessage(err);
+      return;
+    }
+    $("dpCost").textContent = kb + " KB, one file. Working out the one-time storage cost…";
+    var fees = dpFees;
+    if (!fees) {
+      try {
+        fees = await dpEnsureFees();
+      } catch (err) {
+        if (serial !== dpCostSerial || !dpWriter) return;
+        $("dpCost").textContent = kb + " KB, one file. Cost estimate is unavailable right now — Dash Platform still calculates the actual fee when you publish.";
+        return;
+      }
+    }
+    if (serial !== dpCostSerial || !dpWriter || !dpChosen) return;
+    var cost = dpClient.estimateCost(bundle, fees);
+    $("dpCost").textContent = kb + " KB, one file. Up to about " + dpClient.formatDash(cost.total) +
+      " to publish: " + dpClient.formatDash(cost.chunks) + " for stored files and " +
+      dpClient.formatDash(cost.siteRecord) + " for the site record. Files this name already stores are not paid again; the actual cost appears after publishing.";
+  }
+
+  async function dpChoose(domain) {
+    if (!dpWriter || dpPublishing) return;
+    if (!dpNames.some(function (known) { return known.id === domain.id; })) dpNames.push(domain);
+    dpChosen = domain;
+    dpUpdateTargetHint(domain.label);
+    $("dpNameError").textContent = "";
+    $("dpPublishError").textContent = "";
+    $("dpPublishStatus").textContent = "";
+    $("dpSiteStatus").textContent = "";
+    $("dpSiteStatus").className = "status";
+    dpRenderNames();
+    $("dpReady").hidden = false;
+    dpRefreshButtons();
+    dpUpdateCost();
+
+    var current = dpWriter;
+    var statusEl = $("dpSiteStatus");
+    statusEl.className = "status loading";
+    statusEl.textContent = "Checking whether " + domain.label.toLowerCase() + ".dash has a site…";
+    try {
+      var resolved = await dpClient.resolveName(current, domain.normalizedLabel);
+      if (current !== dpWriter || !dpChosen || dpChosen.id !== domain.id) return;
+      if (resolved && "site" in resolved) {
+        statusEl.className = "status";
+        statusEl.textContent = domain.label.toLowerCase() + ".dash has a site already (revision " +
+          resolved.site.revision + ", " + new Date(resolved.site.updatedAt).toLocaleDateString() +
+          "). Publishing replaces it.";
+      } else {
+        statusEl.className = "status loading";
+        statusEl.textContent = domain.label.toLowerCase() + ".dash has no site yet.";
+      }
+    } catch (err) {
+      if (current !== dpWriter || !dpChosen || dpChosen.id !== domain.id) return;
+      statusEl.className = "status error";
+      statusEl.textContent = "Could not check " + domain.label.toLowerCase() + ".dash: " + dpMessage(err);
+    }
+  }
+
+  async function dpEnter(connected, attempt, config) {
+    var owned;
+    try {
+      owned = await connected.listOwnedNames(connected.identityId);
+    } catch (err) {
+      connected.forget();
+      throw err;
+    }
+    if (attempt !== dpAttempt) {
+      connected.forget();
+      return;
+    }
+    dpWriter = connected;
+    dpConfig = config;
+    dpNames = owned;
+    dpChosen = null;
+    dpFees = null;
+    dpFeesPromise = null;
+    dpCostSerial += 1;
+
+    $("dpWho").textContent = connected.identityId;
+    $("dpSignIn").hidden = true;
+    $("dpSignedIn").hidden = false;
+    $("dpSignedOut").textContent = "";
+    $("dpNameError").textContent = "";
+    $("dpSiteStatus").textContent = "";
+    $("dpSiteStatus").className = "status";
+    $("dpPublishStatus").textContent = "";
+    $("dpPublishError").textContent = "";
+    $("dpProgress").hidden = true;
+    dpRenderNames();
+    dpRefreshButtons();
+    dpResetIdle();
+    dpRefreshBalance().catch(function () {});
+
+    var preferredLabel = "";
+    try {
+      var raw = trim(state.dpns).toLowerCase().replace(/\.dash$/i, "");
+      if (raw) preferredLabel = dpClient.normalizeLabel(raw);
+    } catch (e) {}
+    var preferred = null;
+    if (preferredLabel) {
+      preferred = dpNames.filter(function (d) { return d.normalizedLabel === preferredLabel; })[0] || null;
+    }
+    if (!preferred && dpNames.length === 1) preferred = dpNames[0];
+    if (preferred) {
+      await dpChoose(preferred).catch(function () {});
+    } else {
+      $("dpReady").hidden = true;
+    }
+  }
+
+  async function dpSignInWithWallet(resumeSaved) {
+    if (dpWalletAbort) return;
+    dpCancelWallet(!!resumeSaved);
+    var attempt = ++dpAttempt;
+    var abort = new AbortController();
+    dpWalletAbort = abort;
+    var error = $("dpWalletError");
+    var progress = $("dpWalletProgress");
+    var status = $("dpWalletStatus");
+    error.textContent = "";
+    $("dpKeyError").textContent = "";
+    $("dpWalletBtn").disabled = true;
+    progress.textContent = "Loading publishing tools…";
+    var timer = 0;
+    var wake = null;
+    var lastWakeKey = "";
+    dpLog(resumeSaved ? "wallet-resume" : "wallet-start");
+
+    try {
+      var client = await dpLoadClient();
+      if (attempt !== dpAttempt || abort.signal.aborted) return;
+      progress.textContent = "Connecting to Dash Platform…";
+      var config = client.networkConfig("mainnet");
+      var sdk = await client.connectSdk(config);
+      if (attempt !== dpAttempt || abort.signal.aborted) return;
+      await dpNodeSnapshot(sdk, 0);
+      if (attempt !== dpAttempt || abort.signal.aborted) return;
+      var rawPort = client.connectPort(sdk);
+      var port = dpTracePort(rawPort, sdk);
+      var pending;
+      if (resumeSaved) {
+        pending = dpRestorePending(resumeSaved);
+        if (!pending) {
+          dpClearPending();
+          throw new Error("The saved sign-in request expired. Start again.");
+        }
+        dpLog("wallet-resume", {
+          requestHash: dpBytesToHex(pending.requestHash),
+          createdAt: pending.createdAt,
+          expiresAt: pending.expiresAt,
+          chainNow: pending.chainTimeAtCreation,
+          timeLeftMs: pending.expiresAt - Date.now(),
+          uriLength: pending.uri.length,
+        });
+      } else {
+        var clock = await rawPort.chainClock();
+        if (attempt !== dpAttempt || abort.signal.aborted) return;
+        if (clock.protocolVersion < client.APP_CONNECT_MIN_PROTOCOL) {
+          throw new Error("Wallet sign-in needs Platform protocol " + client.APP_CONNECT_MIN_PROTOCOL +
+            ", and mainnet runs protocol " + clock.protocolVersion + ". Sign in with a private key instead.");
+        }
+        pending = client.newWalletRequest(config, {
+          connectionId: dpConnectionId(),
+          chainNow: clock.timeMs,
+        });
+        dpStorePending(pending);
+        dpLog("wallet-request", {
+          requestHash: dpBytesToHex(pending.requestHash),
+          createdAt: pending.createdAt,
+          expiresAt: pending.expiresAt,
+          chainNow: clock.timeMs,
+          protocolVersion: clock.protocolVersion,
+          uriLength: pending.uri.length,
+          connectionId: dpBytesToHex(dpConnectionId()),
+        });
+      }
+      dpDrawCode(pending.uri);
+      $("dpWalletLink").href = pending.uri;
+      $("dpWalletOrigin").textContent = location.host;
+      progress.textContent = "";
+      dpShowWallet("request");
+
+      var tick = function () {
+        $("dpWalletCountdown").textContent = "This code works for " +
+          client.countdown(pending.expiresAt - Date.now()) + ".";
+      };
+      tick();
+      timer = setInterval(tick, 1000);
+      var trigger = new client.PollTrigger();
+      wake = function () {
+        var key = document.visibilityState + "/" + (document.hasFocus ? document.hasFocus() : "?");
+        if (key !== lastWakeKey) {
+          lastWakeKey = key;
+          dpLog("wallet-wake", { state: key });
+        }
+        if (document.visibilityState === "visible") trigger.fire();
+      };
+      window.addEventListener("focus", wake);
+      document.addEventListener("visibilitychange", wake);
+      var say = function (text) {
+        if (status.textContent !== text) {
+          status.textContent = text;
+          dpLog("wallet-status", { text: text, elapsedMs: Date.now() - pending.createdAt });
+        }
+      };
+      say("Waiting for your wallet.");
+
+      var grant = await client.awaitWalletGrant(port, pending, {
+        signal: abort.signal,
+        trigger: trigger,
+        onStatus: function (poll) {
+          say(poll === "answered" ? "Your wallet answered. Checking its key."
+            : poll === "incomplete-read" ? "Could not read every answer, trying again."
+            : "Waiting for your wallet.");
+        },
+      });
+      dpLog("wallet-grant", {
+        identityId: grant.identityId,
+        keyId: grant.keyId,
+        expiresAt: grant.expiresAt,
+        totalBudget: typeof grant.totalBudget === "bigint" ? grant.totalBudget.toString() : String(grant.totalBudget),
+        remainingBudget: typeof grant.remainingBudget === "bigint" ? grant.remainingBudget.toString() : String(grant.remainingBudget),
+        more: grant.more ? grant.more.length : 0,
+        elapsedMs: Date.now() - pending.createdAt,
+      });
+      if (timer) { clearInterval(timer); timer = 0; }
+      if (attempt !== dpAttempt || abort.signal.aborted) {
+        grant.privateKey.fill(0);
+        return;
+      }
+      $("dpWalletQr").replaceChildren();
+      $("dpWalletLink").removeAttribute("href");
+
+      var owned = await new client.EvoReader(sdk, config).listOwnedNames(grant.identityId).catch(function () { return []; });
+      if (attempt !== dpAttempt || abort.signal.aborted) {
+        grant.privateKey.fill(0);
+        return;
+      }
+      $("dpWalletName").textContent = owned.length > 0
+        ? owned.map(function (d) { return d.label.toLowerCase() + ".dash"; }).join(", ")
+        : "an identity with no name";
+      $("dpWalletIdentity").textContent = grant.identityId;
+      var shownLimit = grant.remainingBudget !== undefined ? grant.remainingBudget : grant.totalBudget;
+      $("dpWalletTerms").textContent = client.allowanceText(shownLimit, grant.expiresAt);
+      dpShowWallet("confirm");
+
+      dpLog("wallet-confirm-shown", { identityId: grant.identityId, ownedCount: owned.length });
+
+      var ok = await dpConfirmed(abort.signal);
+      dpLog("wallet-confirm-answer", { answer: ok });
+      if (!ok) {
+        grant.privateKey.fill(0);
+        dpCancelWallet();
+        $("dpWalletError").textContent = "Nothing was signed in. If your own wallet approved a request, start again and keep the code private.";
+        return;
+      }
+      progress.textContent = "Signing in…";
+      dpLog("wallet-writer-on-start", { identityId: grant.identityId, keyId: grant.keyId });
+      var connected = await client.EvoWriter.on(sdk, config, {
+        identityId: grant.identityId,
+        privateKey: grant.privateKey,
+      });
+      grant.privateKey.fill(0);
+      if (attempt !== dpAttempt || abort.signal.aborted) {
+        connected.forget();
+        return;
+      }
+      if (dpExpiring(connected)) {
+        connected.forget();
+        throw new Error("The key your wallet approved has run out. Start again.");
+      }
+      dpLog("wallet-writer-on-ok", { identityId: connected.identityId });
+      await dpEnter(connected, attempt, config);
+      dpLog("wallet-enter-ok", { identityId: connected.identityId, names: dpNames.length });
+      if (attempt === dpAttempt) dpCancelWallet();
+    } catch (caught) {
+      if (attempt !== dpAttempt || abort.signal.aborted) {
+        dpLog("wallet-aborted", { name: caught && caught.name ? caught.name : "", message: dpMessage(caught) });
+        return;
+      }
+      dpLog("wallet-error", { name: caught && caught.name ? caught.name : "", message: dpMessage(caught), reason: caught && caught.reason ? caught.reason : "" });
+      dpCancelWallet();
+      $("dpWalletError").textContent = dpMessage(caught);
+    } finally {
+      if (timer) clearInterval(timer);
+      if (wake) {
+        window.removeEventListener("focus", wake);
+        document.removeEventListener("visibilitychange", wake);
+      }
+      if (dpWalletAbort === abort) dpWalletAbort = null;
+      $("dpWalletBtn").disabled = false;
+    }
+  }
+
+  async function dpSignInWithKey(identityValue, keyValue) {
+    if (dpBusyKey) return;
+    dpCancelWallet();
+    var attempt = ++dpAttempt;
+    var error = $("dpKeyError");
+    var button = $("dpKeyBtn");
+    var identity = trim(identityValue);
+    var key = trim(keyValue);
+    $("dpKey").value = "";
+    error.textContent = "";
+    dpBusyKey = true;
+    button.disabled = true;
+    button.textContent = "Signing in…";
+    $("dpWalletBtn").disabled = true;
+
+    try {
+      if (!identity) throw new Error("Enter your identity ID or a name such as alice.dash.");
+      if (!key) throw new Error("Enter the private key (WIF).");
+      var client = await dpLoadClient();
+      if (attempt !== dpAttempt) return;
+      var config = client.networkConfig("mainnet");
+      var identityId = identity;
+      if (!/^[1-9A-HJ-NP-Za-km-z]{42,44}$/.test(identityId)) {
+        var name = client.parseName(identityId);
+        if (!name) throw new Error("Enter an identity ID, or a name such as alice.dash.");
+        var reader = await client.EvoReader.connect(config);
+        if (attempt !== dpAttempt) return;
+        var answer = await reader.getDomain(name.normalized);
+        var domain = answer && answer.value;
+        if (!domain) throw new Error(name.label + ".dash is not registered on mainnet.");
+        identityId = domain.ownerId;
+      }
+      var connected = await client.EvoWriter.connectAs(config, {
+        identityId: identityId,
+        privateKeyWif: key,
+      });
+      if (attempt !== dpAttempt) {
+        connected.forget();
+        return;
+      }
+      await dpEnter(connected, attempt, config);
+    } catch (caught) {
+      if (attempt === dpAttempt) error.textContent = dpMessage(caught);
+    } finally {
+      dpBusyKey = false;
+      button.disabled = false;
+      button.textContent = "Sign in";
+      $("dpWalletBtn").disabled = false;
+    }
+  }
+
+  function dpSignOut(reason, published) {
+    dpAttempt += 1;
+    dpPublishing = false;
+    dpCancelWallet();
+    clearTimeout(dpIdleTimer);
+    dpIdleTimer = 0;
+    if (dpWriter) {
+      try { dpWriter.forget(); } catch (e) {}
+      dpWriter = null;
+    }
+    dpNames = [];
+    dpChosen = null;
+    dpFees = null;
+    dpFeesPromise = null;
+    dpCostSerial += 1;
+    $("dpKey").value = "";
+    $("dpIdentityFile").value = "";
+    $("dpSignIn").hidden = false;
+    $("dpSignedIn").hidden = true;
+    $("dpWho").textContent = "";
+    $("dpBalance").textContent = "";
+    $("dpAllowance").hidden = true;
+    $("dpAllowanceLeft").textContent = "";
+    $("dpNames").replaceChildren();
+    $("dpNamesEmpty").hidden = true;
+    $("dpNameError").textContent = "";
+    $("dpSiteStatus").textContent = "";
+    $("dpReady").hidden = true;
+    $("dpCost").textContent = "Working out what publishing costs…";
+    $("dpPublishStatus").textContent = "";
+    $("dpPublishError").textContent = "";
+    $("dpPublishBtn").disabled = true;
+    $("dpProgress").hidden = true;
+    dpShowWallet("start");
+    dpUpdateTargetHint("");
+
+    var out = $("dpSignedOut");
+    out.replaceChildren();
+    if (published) {
+      out.appendChild(document.createTextNode("Published: stored " + published.uploaded + " new " +
+        (published.uploaded === 1 ? "part" : "parts") + ", reused " + published.reused +
+        ". Cost " + dpClient.formatDash(published.creditsSpent) + " (revision " + published.site.revision + "). Open "));
+      var link = document.createElement("a");
+      link.href = published.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = published.label.toLowerCase() + ".dash.site";
+      out.appendChild(link);
+      out.appendChild(document.createTextNode(". You were signed out; sign in again to publish more changes."));
+    } else {
+      out.textContent = reason || "";
+    }
+  }
+
+  async function dpPublish() {
+    if (dpPublishing || !dpWriter || !dpChosen) return;
+    var signer = dpWriter;
+    var destination = dpChosen;
+    var error = $("dpPublishError");
+    var status = $("dpPublishStatus");
+    if (dpExpiring(signer)) {
+      error.textContent = "Your wallet sign-in has run out. Sign out, sign in with DashPay again, then publish.";
+      return;
+    }
+    dpPublishing = true;
+    error.textContent = "";
+    status.textContent = "";
+    dpRefreshButtons();
+
+    var bundle;
+    try {
+      var html = buildSite(state);
+      bundle = dpClient.packSite([{ path: "/index.html", bytes: new TextEncoder().encode(html), type: "text/html" }]);
+    } catch (caught) {
+      dpPublishing = false;
+      error.textContent = "Could not prepare the site: " + dpMessage(caught);
+      dpRefreshButtons();
+      return;
+    }
+
+    var fees = dpFees || await dpEnsureFees().catch(function () { return undefined; });
+    if (!dpWriter || dpWriter !== signer) {
+      dpPublishing = false;
+      dpRefreshButtons();
+      return;
+    }
+    var cost = fees ? dpClient.estimateCost(bundle, fees).total : null;
+    var prompt = "Publish index.html to " + destination.label.toLowerCase() + ".dash on Dash Platform mainnet?" +
+      " If a site already exists under this name, publishing replaces it." +
+      (cost ? " Estimated storage cost: up to " + dpClient.formatDash(cost) + "." : "") +
+      " This spends real DASH from the signed-in identity.";
+    if (!window.confirm(prompt)) {
+      dpPublishing = false;
+      dpRefreshButtons();
+      return;
+    }
+
+    var progress = $("dpProgress");
+    progress.hidden = false;
+    progress.removeAttribute("value");
+    status.textContent = "Checking what is already stored…";
+    dpRefreshButtons();
+
+    var publishedLabel = destination.label.toLowerCase();
+    try {
+      var result = await dpClient.publishSite(signer, destination.label, bundle, function (step) {
+        if (step.step === "upload") {
+          progress.max = step.total;
+          progress.value = step.done;
+          status.textContent = "Storing part " + step.done + " of " + step.total + "…";
+        } else if (step.step === "record") {
+          status.textContent = "Pointing " + publishedLabel + ".dash at the new site…";
+        }
+      }, fees ? { fees: fees } : undefined);
+      if (signer === dpWriter) {
+        dpSignOut("", {
+          site: result.site,
+          uploaded: result.uploaded,
+          reused: result.reused,
+          creditsSpent: result.creditsSpent,
+          label: publishedLabel,
+          url: "https://" + publishedLabel + ".dash.site/",
+        });
+      }
+    } catch (caught) {
+      status.textContent = "";
+      if (signer !== dpWriter) return;
+      var live = signer.keyLimits.bound
+        ? await signer.keyLive().catch(function () { return true; })
+        : true;
+      if (signer !== dpWriter) return;
+      error.textContent = !live
+        ? "Publishing stopped: your wallet sign-in has ended. Its key was removed in the wallet or replaced by a newer sign-in from this browser. Sign out, then sign in with DashPay again; what was stored is kept."
+        : "Publishing stopped: " + dpMessage(caught) + " What was stored is kept, so publishing again continues from here.";
+    } finally {
+      dpPublishing = false;
+      progress.hidden = true;
+      dpRefreshButtons();
+      dpRefreshBalance().catch(function () {});
+    }
+  }
+
+  function dpBind() {
+    $("dpWalletOrigin").textContent = location.host;
+    $("dpWalletBtn").addEventListener("click", function () { void dpSignInWithWallet(); });
+    $("dpWalletCancel").addEventListener("click", function () { dpCancelWallet(); });
+    $("dpSignOut").addEventListener("click", function () { dpSignOut("Signed out."); });
+    $("dpPublishBtn").addEventListener("click", function () { void dpPublish(); });
+    $("dpKeyForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      void dpSignInWithKey($("dpIdentity").value, $("dpKey").value);
+    });
+    $("dpIdentityFile").addEventListener("change", function (event) {
+      var input = event.target;
+      var file = input.files && input.files[0];
+      input.value = "";
+      if (!file) return;
+      file.text().then(function (text) {
+        try {
+          var parsed = JSON.parse(text);
+          var keys = Array.isArray(parsed.identityKeys) ? parsed.identityKeys : [];
+          var levels = ["HIGH", "CRITICAL"];
+          var key = levels.map(function (level) {
+            return keys.filter(function (k) {
+              return k && k.purpose === "AUTHENTICATION" && k.securityLevel === level && typeof k.privateKeyWif === "string" && k.privateKeyWif;
+            })[0];
+          }).filter(Boolean)[0];
+          if (!parsed.identityId || typeof parsed.identityId !== "string" || !key) throw new Error("missing");
+          $("dpIdentity").value = parsed.identityId;
+          void dpSignInWithKey(parsed.identityId, key.privateKeyWif);
+        } catch (err) {
+          $("dpKeyError").textContent = "That file is not an identity file: it needs an identityId and a high or critical authentication key.";
+        }
+      }, function (err) {
+        $("dpKeyError").textContent = "Could not read that file: " + dpMessage(err);
+      });
+    });
+    $("dpOtherForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var form = event.target;
+      var button = form.querySelector("button");
+      if (!dpWriter || dpPublishing) return;
+      $("dpNameError").textContent = "";
+      button.disabled = true;
+      var current = dpWriter;
+      dpClient.requireOwnedName(current, $("dpOtherName").value).then(function (domain) {
+        if (current !== dpWriter) return;
+        $("dpOtherName").value = "";
+        return dpChoose(domain);
+      }, function (err) {
+        if (current === dpWriter) $("dpNameError").textContent = dpMessage(err);
+      }).catch(function (err) {
+        if (current === dpWriter) $("dpNameError").textContent = dpMessage(err);
+      }).finally(function () {
+        button.disabled = false;
+      });
+    });
+    ["pointerdown", "keydown", "input", "wheel", "touchstart"].forEach(function (type) {
+      document.addEventListener(type, function () {
+        if (dpWriter) dpResetIdle();
+      }, { passive: true, capture: true });
+    });
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted && dpWriter) {
+        dpSignOut("You were signed out when you left this page. Your draft is kept.");
+      }
+    });
+  }
+
+  // ---- wiring ----
+  dpBind();
+  document.querySelectorAll(".stepbtn").forEach(function (b) {
+    b.addEventListener("click", function () { go(Number(b.getAttribute("data-step"))); });
+  });
+  $("next0").addEventListener("click", function () { go(1); });
+  $("back1").addEventListener("click", function () { go(0); });
+  $("next1").addEventListener("click", function () { go(2); });
+  $("back2").addEventListener("click", function () { go(1); });
+  $("next2").addEventListener("click", function () { go(3); });
+  $("back3").addEventListener("click", function () { go(2); });
+
+  $("addLink").addEventListener("click", function () {
+    if (state.links.length >= MAX_LINKS) return;
+    state.links.push({ label: "", url: "", icon: "link" });
+    saveDraft();
+    renderLinks();
+    schedulePreview();
+  });
+
+  $("fetchYappr").addEventListener("click", fetchFromYappr);
+  $("f-yappr").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      fetchFromYappr();
+    }
+  });
+  $("modeFetch").addEventListener("change", onModeChange);
+  $("modeSync").addEventListener("change", onModeChange);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && state.yapprSync && validIdentityId(state.yapprId)) pollYapprSync();
+  });
+
+  $("reloadPreview").addEventListener("click", refreshPreview);
+  $("downloadBtn").addEventListener("click", downloadHtml);
+  $("copyBtn").addEventListener("click", copyHtml);
+  $("resetBtn").addEventListener("click", resetAll);
+
+  bindFields();
+  var draft = loadDraft();
+  if (draft) state = draft;
+  syncFields();
+  renderLinks();
+  go(0);
+  var savedWallet = dpReadPending();
+  if (savedWallet) {
+    if (Number(savedWallet.expiresAt) > Date.now()) {
+      go(3);
+      dpLog("wallet-resume-auto", {
+        requestHash: savedWallet.requestHash,
+        expiresAt: Number(savedWallet.expiresAt),
+        timeLeftMs: Number(savedWallet.expiresAt) - Date.now(),
+      });
+      void dpSignInWithWallet(savedWallet);
+    } else {
+      dpClearPending();
+      dpLog("wallet-resume-expired", { expiresAt: Number(savedWallet.expiresAt) || 0 });
+    }
+  }
+  refreshPreview();
+  if (state.yapprSync && validIdentityId(state.yapprId)) {
+    syncLastSig = null;
+    startSyncWatch(true);
+    setYapprNote("Auto-sync is on for the saved profile. Preview refreshes from Yappr every 30 seconds; the generated page reads live Dash Platform data.", "success");
+  }
+  updateModeUI();
 })();
 </script>
 </body>
