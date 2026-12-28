@@ -1854,7 +1854,7 @@ footer a:hover{text-decoration:underline}`;
   var fetchingProfile = false;
   var syncTimer = 0;
   var syncPollBusy = false;
-  var dpProfileFallbackMode = false;
+  var dpProfileFallbackMode = /github\.io$/i.test(window.location.hostname);
   var syncLastSig = null;
 
   function syncSignature(p) {
